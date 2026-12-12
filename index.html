@@ -20,6 +20,7 @@
             --red: #ef4444;
             --red-bg: rgba(239, 68, 68, 0.12);
             --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+            --overlay: rgba(15, 23, 42, 0.6);
         }
 
         [data-theme="dark"] {
@@ -36,6 +37,7 @@
             --red: #f87171;
             --red-bg: rgba(248, 113, 113, 0.12);
             --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            --overlay: rgba(0, 0, 0, 0.75);
         }
 
         * {
@@ -59,7 +61,6 @@
             padding-bottom: 40px;
         }
 
-        /* Переключатель экранов без JS (100% надежность) */
         #screen-toggle {
             display: none;
         }
@@ -165,9 +166,7 @@
             user-select: none;
         }
 
-        .start-btn:active {
-            transform: scale(0.97);
-        }
+        .start-btn:active { transform: scale(0.97); }
 
         .header {
             display: flex;
@@ -477,16 +476,16 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 10px;
+            padding: 9px 11px;
             background: var(--bg);
             border-radius: 12px;
             cursor: pointer;
             gap: 8px;
-            text-decoration: none;
-            color: inherit;
+            border: 1px solid transparent;
+            transition: border-color 0.15s, transform 0.1s;
         }
 
-        .spec-row:active { transform: scale(0.98); }
+        .spec-row:active { transform: scale(0.98); border-color: var(--accent); }
 
         .spec-left { display: flex; align-items: center; gap: 8px; }
         .spec-icon { font-size: 16px; }
@@ -494,7 +493,7 @@
 
         .spec-right { text-align: right; max-width: 62%; }
         .spec-value { font-size: 12.5px; font-weight: 600; display: block; line-height: 1.25; }
-        .spec-search-hint { font-size: 10px; color: var(--accent); display: block; margin-top: 2px; }
+        .spec-search-hint { font-size: 10px; color: var(--accent); font-weight: 600; display: block; margin-top: 2px; }
 
         .actions-grid {
             display: grid;
@@ -518,6 +517,131 @@
         .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
         .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 6px 20px var(--accent-glow); }
 
+        /* Модальное окно выбора площадки */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--overlay);
+            z-index: 100;
+            align-items: flex-end;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card);
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 20px 18px 28px;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
+            animation: slideUp 0.25s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-drag {
+            width: 40px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            margin: 0 auto 14px;
+        }
+
+        .modal-title {
+            font-size: 13px;
+            color: var(--subtext);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .modal-part-name {
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .store-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .store-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .store-btn:active {
+            transform: scale(0.98);
+            border-color: var(--accent);
+        }
+
+        .store-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .store-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .bg-ym { background: #fc3f1d; }
+        .bg-avito { background: #00aaff; }
+        .bg-ali { background: #ff4747; }
+
+        .store-info small {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--subtext);
+            margin-top: 1px;
+        }
+
+        .modal-close {
+            width: 100%;
+            padding: 13px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--subtext);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Калькулятор апгрейда */
         .upgrade-section { display: none; }
         .select-group { margin-bottom: 14px; }
         .select-group label { display: block; font-size: 12px; font-weight: 600; color: var(--subtext); margin-bottom: 6px; }
@@ -546,14 +670,13 @@
 <body data-theme="dark">
 
 <div class="container">
-    <!-- Скрытый чекбокс гарантирует переключение экранов даже если JS заблокирован -->
     <input type="checkbox" id="screen-toggle">
 
     <!-- ЭКРАН 1: ПРИВЕТСТВИЕ -->
     <div class="welcome-screen">
         <div class="welcome-icon">🖥️</div>
         <h1 class="welcome-title">PC Configurator Pro</h1>
-        <p class="welcome-desc">Сравнивайте 3 варианта сборки под один бюджет с плюсами, минусами и поиском деталей в магазинах</p>
+        <p class="welcome-desc">Сравнивайте 3 варианта сборки под один бюджет с плюсами, минусами и поиском цен на Авито, АлиЭкспресс и Яндекс Маркете</p>
 
         <div class="welcome-features">
             <div class="wf-item">
@@ -561,12 +684,12 @@
                 <span><b>3 сборки на выбор</b> в каждом бюджете + разбор плюсов и минусов</span>
             </div>
             <div class="wf-item">
-                <div class="wf-dot">🎨</div>
-                <span>Выбор стиля <b>Черная / Белая сборка</b> и учет <b>монитора</b></span>
+                <div class="wf-dot">🛒</div>
+                <span>Выбор магазина для каждой детали: <b>Я.Маркет, Авито, AliExpress</b></span>
             </div>
             <div class="wf-item">
-                <div class="wf-dot">🛒</div>
-                <span>Нажатие на деталь открывает <b>поиск цены</b> + гид по апгрейду</span>
+                <div class="wf-dot">🎨</div>
+                <span>Выбор стиля <b>Черная / Белая сборка</b>, учет <b>монитора</b> и гид апгрейда</span>
             </div>
         </div>
 
@@ -652,34 +775,20 @@
             <div class="pros-cons-grid">
                 <div class="pc-box pros">
                     <div class="pc-title">✅ Плюсы</div>
-                    <ul class="pc-list" id="prosList">
-                        <li>• Дискретная видеокарта</li>
-                        <li>• Тянет все новинки в Full HD</li>
-                        <li>• Лучший FPS за эти деньги</li>
-                    </ul>
+                    <ul class="pc-list" id="prosList"></ul>
                 </div>
                 <div class="pc-box cons">
                     <div class="pc-title">⚠️ Минусы</div>
-                    <ul class="pc-list" id="consList">
-                        <li>• Платформа AM4 без запаса</li>
-                        <li>• Базовый корпус и блок питания</li>
-                    </ul>
+                    <ul class="pc-list" id="consList"></ul>
                 </div>
             </div>
 
             <div class="build-card">
                 <div class="build-head">
-                    <span class="build-name" id="buildTitle">Максимум FPS (Упор в видеокарту)</span>
-                    <span class="build-fps" id="buildFps">CS2: ~200 FPS | CP2077: ~65 FPS</span>
+                    <span class="build-name" id="buildTitle">Максимум FPS</span>
+                    <span class="build-fps" id="buildFps">CS2: ~200 FPS</span>
                 </div>
-                <div class="spec-list" id="specList">
-                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">🧠</span><span class="spec-title">Процессор</span></div><div class="spec-right"><span class="spec-value">AMD Ryzen 5 5500</span></div></div>
-                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">🎮</span><span class="spec-title">Видеокарта</span></div><div class="spec-right"><span class="spec-value">Radeon RX 6600 8 ГБ</span></div></div>
-                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">🔌</span><span class="spec-title">Мат. плата</span></div><div class="spec-right"><span class="spec-value">A520M / B450M (AM4)</span></div></div>
-                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">⚡</span><span class="spec-title">ОЗУ</span></div><div class="spec-right"><span class="spec-value">16 ГБ DDR4 3200 МГц</span></div></div>
-                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">💾</span><span class="spec-title">SSD диск</span></div><div class="spec-right"><span class="spec-value">512 ГБ NVMe M.2</span></div></div>
-                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">🔋</span><span class="spec-title">БП и корпус</span></div><div class="spec-right"><span class="spec-value">550W Bronze + корпус</span></div></div>
-                </div>
+                <div class="spec-list" id="specList"></div>
             </div>
 
             <div class="actions-grid">
@@ -722,6 +831,52 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
+
+<!-- ВСПЛЫВАЮЩЕЕ ОКНО ВЫБОРА МАГАЗИНА -->
+<div class="modal-backdrop" id="storeModal" onclick="closeStoreModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+        <div class="modal-drag"></div>
+        <div class="modal-title">Где искать комплектующую?</div>
+        <div class="modal-part-name" id="modalPartName">AMD Ryzen 5 5600</div>
+
+        <div class="store-list">
+            <a class="store-btn" id="linkYM" href="#" target="_blank">
+                <div class="store-left">
+                    <div class="store-badge bg-ym">Я</div>
+                    <div class="store-info">
+                        Яндекс Маркет
+                        <small>Новые с гарантией и быстрой доставкой</small>
+                    </div>
+                </div>
+                <span>↗</span>
+            </a>
+
+            <a class="store-btn" id="linkAvito" href="#" target="_blank">
+                <div class="store-left">
+                    <div class="store-badge bg-avito">A</div>
+                    <div class="store-info">
+                        Авито
+                        <small>Выгодные предложения и б/у варианты</small>
+                    </div>
+                </div>
+                <span>↗</span>
+            </a>
+
+            <a class="store-btn" id="linkAli" href="#" target="_blank">
+                <div class="store-left">
+                    <div class="store-badge bg-ali">Ali</div>
+                    <div class="store-info">
+                        AliExpress
+                        <small>Выгодно для процессоров, ОЗУ и SSD</small>
+                    </div>
+                </div>
+                <span>↗</span>
+            </a>
+        </div>
+
+        <button type="button" class="modal-close" onclick="forceCloseModal()">Закрыть</button>
     </div>
 </div>
 
@@ -952,6 +1107,28 @@
         return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
     }
 
+    function openStoreModal(partTitle) {
+        var cleanQuery = partTitle.split('+')[0].replace('(White)', '').replace('(со встройкой)', '').trim();
+        var encoded = encodeURIComponent(cleanQuery);
+
+        document.getElementById('modalPartName').textContent = cleanQuery;
+        document.getElementById('linkYM').href = 'https://market.yandex.ru/search?text=' + encoded;
+        document.getElementById('linkAvito').href = 'https://www.avito.ru/rossiya?q=' + encoded;
+        document.getElementById('linkAli').href = 'https://aliexpress.ru/wholesale?SearchText=' + encoded;
+
+        document.getElementById('storeModal').classList.add('open');
+    }
+
+    function closeStoreModal(e) {
+        if (e.target.id === 'storeModal') {
+            forceCloseModal();
+        }
+    }
+
+    function forceCloseModal() {
+        document.getElementById('storeModal').classList.remove('open');
+    }
+
     function renderBuild() {
         var totalBudget = Number(document.getElementById('budgetSlider').value);
         document.getElementById('budgetDisplay').textContent = formatNum(totalBudget) + ' ₽';
@@ -1021,18 +1198,17 @@
 
         var specHtml = '';
         for (var s = 0; s < specs.length; s++) {
-            var cleanQuery = specs[s].val.split('+')[0].replace('(White)', '').trim();
-            var marketUrl = 'https://market.yandex.ru/search?text=' + encodeURIComponent(cleanQuery);
-            specHtml += '<a class="spec-row" href="' + marketUrl + '" target="_blank">' +
+            var safeVal = specs[s].val.replace(/"/g, '').replace(/'/g, '');
+            specHtml += '<div class="spec-row" onclick="openStoreModal('' + safeVal + '')">' +
                 '<div class="spec-left">' +
                     '<span class="spec-icon">' + specs[s].icon + '</span>' +
                     '<span class="spec-title">' + specs[s].name + '</span>' +
                 '</div>' +
                 '<div class="spec-right">' +
                     '<span class="spec-value">' + specs[s].val + '</span>' +
-                    '<span class="spec-search-hint">Найти цену ↗</span>' +
+                    '<span class="spec-search-hint">Выбрать магазин ↗</span>' +
                 '</div>' +
-            '</a>';
+            '</div>';
         }
         document.getElementById('specList').innerHTML = specHtml;
     }
