@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PC Configurator Ultimate</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <title>PC Configurator</title>
     <style>
         :root {
             --bg: #f1f5f9;
@@ -12,15 +11,13 @@
             --text: #0f172a;
             --subtext: #64748b;
             --accent: #2563eb;
-            --accent-glow: rgba(37, 99, 235, 0.25);
             --border: #e2e8f0;
             --pill-bg: #eff6ff;
             --green: #10b981;
             --green-bg: rgba(16, 185, 129, 0.12);
             --red: #ef4444;
             --red-bg: rgba(239, 68, 68, 0.12);
-            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
-            --overlay: rgba(15, 23, 42, 0.6);
+            --overlay: rgba(15, 23, 42, 0.7);
         }
 
         [data-theme="dark"] {
@@ -29,15 +26,13 @@
             --text: #f8fafc;
             --subtext: #94a3b8;
             --accent: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.35);
             --border: #232936;
             --pill-bg: #1e2534;
             --green: #34d399;
             --green-bg: rgba(52, 211, 153, 0.12);
             --red: #f87171;
             --red-bg: rgba(248, 113, 113, 0.12);
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-            --overlay: rgba(0, 0, 0, 0.75);
+            --overlay: rgba(0, 0, 0, 0.8);
         }
 
         * {
@@ -48,7 +43,7 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text);
             padding: 14px;
@@ -59,10 +54,6 @@
             max-width: 480px;
             margin: 0 auto;
             padding-bottom: 40px;
-        }
-
-        #screen-toggle {
-            display: none;
         }
 
         .welcome-screen {
@@ -79,14 +70,6 @@
             display: none;
         }
 
-        #screen-toggle:checked ~ .welcome-screen {
-            display: none;
-        }
-
-        #screen-toggle:checked ~ .app-screen {
-            display: block;
-        }
-
         .welcome-icon {
             width: 80px;
             height: 80px;
@@ -98,13 +81,11 @@
             justify-content: center;
             font-size: 38px;
             margin-bottom: 20px;
-            box-shadow: var(--shadow);
         }
 
         .welcome-title {
             font-size: 25px;
             font-weight: 800;
-            letter-spacing: -0.5px;
             margin-bottom: 8px;
         }
 
@@ -127,7 +108,6 @@
             display: flex;
             flex-direction: column;
             gap: 11px;
-            box-shadow: var(--shadow);
         }
 
         .wf-item {
@@ -156,17 +136,13 @@
             width: 100%;
             background: var(--accent);
             color: #ffffff;
+            border: none;
             padding: 17px;
             border-radius: 18px;
             font-size: 16px;
             font-weight: 700;
-            text-align: center;
             cursor: pointer;
-            box-shadow: 0 8px 25px var(--accent-glow);
-            user-select: none;
         }
-
-        .start-btn:active { transform: scale(0.97); }
 
         .header {
             display: flex;
@@ -185,20 +161,20 @@
             background: var(--card);
             border: 1px solid var(--border);
             color: var(--text);
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 18px;
             cursor: pointer;
-            box-shadow: var(--shadow);
-            user-select: none;
         }
 
-        .icon-btn:active { transform: scale(0.92); }
-        .header-title h1 { font-size: 18px; font-weight: 700; }
+        .header-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+        }
 
         .nav-tabs {
             display: grid;
@@ -214,7 +190,7 @@
             border: none;
             background: transparent;
             color: var(--subtext);
-            padding: 9px;
+            padding: 10px;
             font-size: 13px;
             font-weight: 700;
             border-radius: 10px;
@@ -224,7 +200,6 @@
         .nav-tab.active {
             background: var(--accent);
             color: #ffffff;
-            box-shadow: 0 4px 12px var(--accent-glow);
         }
 
         .slider-card {
@@ -233,7 +208,6 @@
             border-radius: 20px;
             padding: 16px;
             margin-bottom: 12px;
-            box-shadow: var(--shadow);
         }
 
         .budget-header {
@@ -244,7 +218,11 @@
             gap: 8px;
         }
 
-        .budget-label { font-size: 12px; font-weight: 600; color: var(--subtext); }
+        .budget-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--subtext);
+        }
 
         .budget-input-wrap {
             display: flex;
@@ -256,7 +234,7 @@
         }
 
         .budget-num-input {
-            width: 110px;
+            width: 115px;
             border: none;
             background: transparent;
             color: var(--accent);
@@ -282,24 +260,11 @@
         }
 
         input[type=range] {
-            -webkit-appearance: none;
             width: 100%;
             height: 8px;
-            background: var(--border);
-            border-radius: 5px;
-            outline: none;
-            margin: 6px 0;
-        }
-
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: var(--accent);
+            accent-color: var(--accent);
             cursor: pointer;
-            box-shadow: 0 0 0 4px var(--accent-glow);
+            margin: 8px 0;
         }
 
         .presets-row {
@@ -313,15 +278,13 @@
             background: var(--bg);
             border: 1px solid var(--border);
             color: var(--text);
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 600;
-            padding: 7px 2px;
+            padding: 8px 2px;
             border-radius: 9px;
             cursor: pointer;
             text-align: center;
         }
-
-        .preset-chip:active { transform: scale(0.95); border-color: var(--accent); }
 
         .options-card {
             background: var(--card);
@@ -329,7 +292,6 @@
             border-radius: 18px;
             padding: 14px 16px;
             margin-bottom: 12px;
-            box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -341,8 +303,16 @@
             align-items: center;
         }
 
-        .option-label span { display: block; font-size: 13px; font-weight: 600; }
-        .option-label small { font-size: 11px; color: var(--subtext); }
+        .option-label span {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .option-label small {
+            font-size: 11px;
+            color: var(--subtext);
+        }
 
         .style-pills {
             display: flex;
@@ -356,7 +326,7 @@
             border: none;
             background: transparent;
             color: var(--subtext);
-            padding: 6px 10px;
+            padding: 7px 10px;
             font-size: 12px;
             font-weight: 600;
             border-radius: 8px;
@@ -366,46 +336,30 @@
         .style-pill.active {
             background: var(--card);
             color: var(--text);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
 
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 44px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider-round {
-            position: absolute;
+        .monitor-btn {
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: var(--border);
-            transition: .3s;
-            border-radius: 24px;
         }
-        .slider-round:before {
-            position: absolute;
-            content: "";
-            height: 18px;
-            width: 18px;
-            left: 3px;
-            bottom: 3px;
-            background-color: white;
-            transition: .3s;
-            border-radius: 50%;
+
+        .monitor-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
         }
-        input:checked + .slider-round { background-color: var(--accent); }
-        input:checked + .slider-round:before { transform: translateX(20px); }
 
         .variants-header {
             font-size: 12px;
             font-weight: 700;
             color: var(--subtext);
             text-transform: uppercase;
-            letter-spacing: 0.4px;
             margin-bottom: 8px;
             padding-left: 4px;
         }
@@ -424,7 +378,7 @@
             padding: 10px 6px;
             text-align: center;
             cursor: pointer;
-            box-shadow: var(--shadow);
+            color: var(--text);
         }
 
         .variant-btn.active {
@@ -432,9 +386,24 @@
             background: var(--pill-bg);
         }
 
-        .v-icon { font-size: 18px; display: block; margin-bottom: 4px; }
-        .v-name { font-size: 12px; font-weight: 700; color: var(--text); display: block; }
-        .v-sub { font-size: 10px; color: var(--subtext); display: block; margin-top: 2px; }
+        .v-icon {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .v-name {
+            font-size: 12px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .v-sub {
+            font-size: 10px;
+            color: var(--subtext);
+            display: block;
+            margin-top: 2px;
+        }
 
         .pros-cons-grid {
             display: grid;
@@ -450,16 +419,21 @@
             line-height: 1.35;
         }
 
-        .pc-box.pros { background: var(--green-bg); border: 1px solid rgba(16, 185, 129, 0.25); }
-        .pc-box.cons { background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.25); }
+        .pc-box.pros {
+            background: var(--green-bg);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .pc-box.cons {
+            background: var(--red-bg);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
 
         .pc-title {
             font-weight: 700;
             margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
         }
+
         .pc-box.pros .pc-title { color: var(--green); }
         .pc-box.cons .pc-title { color: var(--red); }
 
@@ -468,7 +442,6 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
-            color: var(--text);
         }
 
         .build-card {
@@ -476,7 +449,6 @@
             border: 1px solid var(--border);
             border-radius: 20px;
             padding: 16px;
-            box-shadow: var(--shadow);
             margin-bottom: 14px;
         }
 
@@ -488,7 +460,11 @@
             gap: 8px;
         }
 
-        .build-name { font-size: 16px; font-weight: 700; }
+        .build-name {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
         .build-fps {
             font-size: 11px;
             font-weight: 700;
@@ -499,29 +475,56 @@
             text-align: right;
         }
 
-        .spec-list { display: flex; flex-direction: column; gap: 8px; }
+        .spec-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
 
         .spec-row {
+            width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 9px 11px;
+            padding: 10px 11px;
             background: var(--bg);
             border-radius: 12px;
             cursor: pointer;
             gap: 8px;
-            border: 1px solid transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            text-align: left;
+            font-family: inherit;
         }
 
-        .spec-row:active { transform: scale(0.98); border-color: var(--accent); }
+        .spec-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-        .spec-left { display: flex; align-items: center; gap: 8px; }
         .spec-icon { font-size: 16px; }
         .spec-title { font-size: 12px; color: var(--subtext); }
 
-        .spec-right { text-align: right; max-width: 62%; }
-        .spec-value { font-size: 12.5px; font-weight: 600; display: block; line-height: 1.25; }
-        .spec-search-hint { font-size: 10px; color: var(--accent); font-weight: 600; display: block; margin-top: 2px; }
+        .spec-right {
+            text-align: right;
+            max-width: 62%;
+        }
+
+        .spec-value {
+            font-size: 12.5px;
+            font-weight: 600;
+            display: block;
+            line-height: 1.25;
+        }
+
+        .spec-search-hint {
+            font-size: 10px;
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+            margin-top: 2px;
+        }
 
         .actions-grid {
             display: grid;
@@ -541,22 +544,26 @@
             justify-content: center;
             gap: 6px;
         }
-        .action-btn:active { transform: scale(0.97); }
-        .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-        .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 6px 20px var(--accent-glow); }
+
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
 
         .modal-backdrop {
             display: none;
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             background: var(--overlay);
-            z-index: 100;
+            z-index: 999;
             align-items: flex-end;
             justify-content: center;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
         }
 
         .modal-sheet {
@@ -567,15 +574,6 @@
             border-top-right-radius: 24px;
             padding: 20px 18px 28px;
             border-top: 1px solid var(--border);
-            box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
-        }
-
-        .modal-drag {
-            width: 40px;
-            height: 4px;
-            background: var(--border);
-            border-radius: 4px;
-            margin: 0 auto 14px;
         }
 
         .modal-title {
@@ -627,7 +625,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
             color: #fff;
         }
@@ -658,7 +656,14 @@
 
         .upgrade-section { display: none; }
         .select-group { margin-bottom: 14px; }
-        .select-group label { display: block; font-size: 12px; font-weight: 600; color: var(--subtext); margin-bottom: 6px; }
+        .select-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--subtext);
+            margin-bottom: 6px;
+        }
+
         .custom-select {
             width: 100%;
             padding: 12px;
@@ -670,6 +675,7 @@
             font-weight: 600;
             outline: none;
         }
+
         .upgrade-result {
             background: var(--pill-bg);
             border: 1px solid var(--accent);
@@ -677,16 +683,23 @@
             padding: 16px;
             margin-top: 12px;
         }
-        .upgrade-result h3 { font-size: 15px; color: var(--accent); margin-bottom: 6px; }
-        .upgrade-result p { font-size: 13px; line-height: 1.45; }
+
+        .upgrade-result h3 {
+            font-size: 15px;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .upgrade-result p {
+            font-size: 13px;
+            line-height: 1.45;
+        }
     </style>
 </head>
 <body data-theme="dark">
 
 <div class="container">
-    <input type="checkbox" id="screen-toggle">
-
-    <div class="welcome-screen">
+    <div class="welcome-screen" id="welcomeScreen">
         <div class="welcome-icon">🖥️</div>
         <h1 class="welcome-title">PC Configurator Pro</h1>
         <p class="welcome-desc">Сравнивайте 3 варианта сборки под любой бюджет с плюсами, минусами и поиском цен на Авито, АлиЭкспресс и Яндекс Маркете</p>
@@ -706,44 +719,42 @@
             </div>
         </div>
 
-        <label for="screen-toggle" class="start-btn" onclick="updateFromSlider()">🚀 Начать сборку</label>
+        <button type="button" class="start-btn" id="btnStart">🚀 Начать сборку</button>
     </div>
 
-    <div class="app-screen">
+    <div class="app-screen" id="appScreen">
         <div class="header">
             <div class="header-left">
-                <label for="screen-toggle" class="icon-btn" title="На главную">←</label>
+                <button type="button" class="icon-btn" id="btnBack">←</button>
                 <div class="header-title">
                     <h1>PC Configurator</h1>
                 </div>
             </div>
-            <button type="button" class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Сменить тему">☀️</button>
+            <button type="button" class="icon-btn" id="btnTheme">☀️</button>
         </div>
 
         <div class="nav-tabs">
-            <button type="button" class="nav-tab active" onclick="switchMainTab('builder', this)">🛠 Сборка ПК</button>
-            <button type="button" class="nav-tab" onclick="switchMainTab('upgrade', this)">📈 Апгрейд ПК</button>
+            <button type="button" class="nav-tab active" id="tabBuilder">🛠 Сборка ПК</button>
+            <button type="button" class="nav-tab" id="tabUpgrade">📈 Апгрейд ПК</button>
         </div>
 
         <div id="builderSection">
             <div class="slider-card">
                 <div class="budget-header">
-                    <div>
-                        <span class="budget-label">Бюджет (ползунок или ввод)</span>
-                    </div>
+                    <span class="budget-label">Бюджет (ползунок или ввод)</span>
                     <div class="budget-input-wrap">
-                        <input type="number" class="budget-num-input" id="budgetInput" value="50000" min="25000" step="1000" oninput="updateFromInput()">
+                        <input type="number" class="budget-num-input" id="budgetInput" value="50000" min="25000" step="1000">
                         <span class="budget-currency">₽</span>
                     </div>
                 </div>
                 <div class="sub-budget-note" id="subBudgetNote"></div>
-                <input type="range" id="budgetSlider" min="30000" max="500000" step="5000" value="50000" oninput="updateFromSlider()" onchange="updateFromSlider()">
+                <input type="range" id="budgetSlider" min="30000" max="500000" step="5000" value="50000">
                 <div class="presets-row">
-                    <button type="button" class="preset-chip" onclick="setBudget(50000)">50к</button>
-                    <button type="button" class="preset-chip" onclick="setBudget(90000)">90к</button>
-                    <button type="button" class="preset-chip" onclick="setBudget(150000)">150к</button>
-                    <button type="button" class="preset-chip" onclick="setBudget(250000)">250к</button>
-                    <button type="button" class="preset-chip" onclick="setBudget(400000)">400к+</button>
+                    <button type="button" class="preset-chip" data-budget="50000">50к</button>
+                    <button type="button" class="preset-chip" data-budget="90000">90к</button>
+                    <button type="button" class="preset-chip" data-budget="150000">150к</button>
+                    <button type="button" class="preset-chip" data-budget="250000">250к</button>
+                    <button type="button" class="preset-chip" data-budget="400000">400к+</button>
                 </div>
             </div>
 
@@ -754,39 +765,36 @@
                         <small>Меняет цвет деталей и подсветку</small>
                     </div>
                     <div class="style-pills">
-                        <button type="button" class="style-pill active" onclick="setStyle('black', this)">🖤 Черная</button>
-                        <button type="button" class="style-pill" onclick="setStyle('white', this)">🤍 Белая</button>
+                        <button type="button" class="style-pill active" id="styleBlack">🖤 Черная</button>
+                        <button type="button" class="style-pill" id="styleWhite">🤍 Белая</button>
                     </div>
                 </div>
                 <div class="option-row">
                     <div class="option-label">
-                        <span>Добавить монитор и девайсы</span>
+                        <span>Монитор и девайсы</span>
                         <small>Резервирует часть бюджета на экран</small>
                     </div>
-                    <label class="switch">
-                        <input type="checkbox" id="monitorToggle" onchange="recalculate()">
-                        <span class="slider-round"></span>
-                    </label>
+                    <button type="button" class="monitor-btn" id="btnMonitor">Выключено</button>
                 </div>
             </div>
 
             <div class="variants-header">Выберите подход к сборке в этом бюджете:</div>
             <div class="variant-tabs">
-                <div class="variant-btn active" onclick="selectVariant(0, this)">
+                <button type="button" class="variant-btn active" data-var="0">
                     <span class="v-icon">🎮</span>
                     <span class="v-name">Максимум FPS</span>
                     <span class="v-sub">Упор в видеокарту</span>
-                </div>
-                <div class="variant-btn" onclick="selectVariant(1, this)">
+                </button>
+                <button type="button" class="variant-btn" data-var="1">
                     <span class="v-icon">⚖️</span>
                     <span class="v-name">Баланс и апгрейд</span>
                     <span class="v-sub">Свежая платформа</span>
-                </div>
-                <div class="variant-btn" onclick="selectVariant(2, this)">
+                </button>
+                <button type="button" class="variant-btn" data-var="2">
                     <span class="v-icon">💻</span>
                     <span class="v-name">Работа и тишина</span>
                     <span class="v-sub">Мощный CPU + ОЗУ</span>
-                </div>
+                </button>
             </div>
 
             <div class="pros-cons-grid">
@@ -809,8 +817,8 @@
             </div>
 
             <div class="actions-grid">
-                <button type="button" class="action-btn btn-secondary" id="copyBtn" onclick="copyBuild()">📋 Копировать</button>
-                <button type="button" class="action-btn btn-primary" onclick="shareBuild()">📤 Поделиться</button>
+                <button type="button" class="action-btn btn-secondary" id="btnCopy">📋 Копировать</button>
+                <button type="button" class="action-btn btn-primary" id="btnShare">📤 Поделиться</button>
             </div>
         </div>
 
@@ -819,7 +827,7 @@
                 <div class="build-name" style="margin-bottom: 12px;">Что обновить в вашем текущем ПК?</div>
                 <div class="select-group">
                     <label>Ваш текущий процессор:</label>
-                    <select class="custom-select" id="oldCpu" onchange="updateUpgradeAdvice()">
+                    <select class="custom-select" id="oldCpu">
                         <option value="old_intel">Intel Core i3/i5 (8–11 поколение)</option>
                         <option value="old_ryzen">AMD Ryzen 5 1600 / 2600 / 3600</option>
                         <option value="mid_cpu">Intel Core i5-12400F / Ryzen 5 5600</option>
@@ -827,7 +835,7 @@
                 </div>
                 <div class="select-group">
                     <label>Ваша текущая видеокарта:</label>
-                    <select class="custom-select" id="oldGpu" onchange="updateUpgradeAdvice()">
+                    <select class="custom-select" id="oldGpu">
                         <option value="gtx10">GTX 1050 Ti / 1060 / 1650</option>
                         <option value="rtx20">GTX 1660 Super / RTX 2060 / RX 580</option>
                         <option value="rtx30">RTX 3060 / RX 6600</option>
@@ -835,27 +843,26 @@
                 </div>
                 <div class="select-group">
                     <label>Бюджет на апгрейд:</label>
-                    <select class="custom-select" id="upgBudget" onchange="updateUpgradeAdvice()">
+                    <select class="custom-select" id="upgBudget">
                         <option value="25000">До 25 000 ₽</option>
                         <option value="45000">До 45 000 ₽</option>
                         <option value="70000">До 70 000 ₽</option>
                     </select>
                 </div>
 
-                <div class="upgrade-result" id="upgradeResult">
+                <div class="upgrade-result">
                     <h3>💡 Рекомендация по апгрейду:</h3>
-                    <p id="upgradeText">В первую очередь меняйте видеокарту на Radeon RX 6600 8 ГБ (~23 000 ₽). Это даст прирост FPS в 2–2.5 раза даже на старом процессоре.</p>
+                    <p id="upgradeText"></p>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal-backdrop" id="storeModal" onclick="closeStoreModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-        <div class="modal-drag"></div>
+<div class="modal-backdrop" id="storeModal">
+    <div class="modal-sheet" id="modalSheet">
         <div class="modal-title">Где искать комплектующую?</div>
-        <div class="modal-part-name" id="modalPartName">AMD Ryzen 5 5600</div>
+        <div class="modal-part-name" id="modalPartName"></div>
 
         <div class="store-list">
             <a class="store-btn" id="linkYM" href="#" target="_blank">
@@ -892,14 +899,14 @@
             </a>
         </div>
 
-        <button type="button" class="modal-close" onclick="forceCloseModal()">Закрыть</button>
+        <button type="button" class="modal-close" id="btnCloseModal">Закрыть</button>
     </div>
 </div>
 
 <script>
-    var tg = null;
-    if (window.Telegram && window.Telegram.WebApp) {
-        tg = window.Telegram.WebApp;
+document.addEventListener("DOMContentLoaded", function() {
+    var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tg) {
         try {
             tg.ready();
             tg.expand();
@@ -1077,7 +1084,7 @@
                 {
                     title: "Абсолютный 4K Ультра без лимитов",
                     fps: "4K Ультра + Ray Tracing: 140+ FPS",
-                    pros: ["Бескомпромиссная RTX 4090 24 ГБ", "Флагманский Ryzen 7 9800X3D / 7800X3D", "Тянет любые игры в нативном 4K"],
+                    pros: ["Бескомпромиссная RTX 4090 24 ГБ", "Флагманский Ryzen 7 9800X3D", "Тянет любые игры в нативном 4K"],
                     cons: ["Огромные габариты и вес видеокарты", "Высокое энергопотребление всей системы"],
                     cpu: "AMD Ryzen 7 9800X3D",
                     gpu: "GeForce RTX 4090 24 ГБ",
@@ -1089,7 +1096,7 @@
                 {
                     title: "Экстрим-сборка 4K + Стриминг + VR",
                     fps: "4K 144Hz + VR Ультра: Максимум",
-                    pros: ["16 ядер / 32 потока Ryzen 9 7950X3D", "64 ГБ DDR5 + кастомная или 360мм СЖО", "Запас актуальности на 5–7 лет"],
+                    pros: ["16 ядер / 32 потока Ryzen 9 7950X3D", "64 ГБ DDR5 + СЖО 360мм", "Запас актуальности на 5–7 лет"],
                     cons: ["Требует тонкой настройки парковки ядер", "Очень высокая стоимость"],
                     cpu: "AMD Ryzen 9 7950X3D",
                     gpu: "GeForce RTX 4090 24 ГБ",
@@ -1101,7 +1108,7 @@
                 {
                     title: "AI-станция / 3D-рендер / Монтаж 8K",
                     fps: "Нейросети и 3D-графика: Студийный топ",
-                    pros: ["24-ядерный Core i9-14900K / Ultra 9", "128 ГБ оперативной памяти DDR5", "24 ГБ VRAM у RTX 4090 для локальных LLM"],
+                    pros: ["24-ядерный Core i9-14900K", "128 ГБ оперативной памяти DDR5", "24 ГБ VRAM у RTX 4090 для локальных LLM"],
                     cons: ["Максимальное тепловыделение (нужна топовая СЖО)", "Высокая нагрузка на электросеть"],
                     cpu: "Intel Core i9-14900K",
                     gpu: "GeForce RTX 4090 24 ГБ",
@@ -1114,77 +1121,23 @@
         }
     ];
 
-    var currentVariant = 0;
-    var currentStyle = 'black';
-    var currentBudget = 50000;
-    var activeBuildData = null;
+    var state = {
+        budget: 50000,
+        variant: 0,
+        style: 'black',
+        monitor: false,
+        activeBuild: null
+    };
 
-    function updateFromSlider() {
-        var slider = document.getElementById('budgetSlider');
-        currentBudget = Number(slider.value);
-        document.getElementById('budgetInput').value = currentBudget;
-        recalculate();
-    }
-
-    function updateFromInput() {
-        var inp = document.getElementById('budgetInput');
-        var val = Number(inp.value);
-        if (!val || val < 25000) {
-            val = 25000;
-        }
-        currentBudget = val;
-        var slider = document.getElementById('budgetSlider');
-        slider.value = Math.min(val, 500000);
-        recalculate();
-    }
-
-    function setBudget(val) {
-        currentBudget = val;
-        document.getElementById('budgetInput').value = val;
-        document.getElementById('budgetSlider').value = Math.min(val, 500000);
-        recalculate();
-    }
-
-    function toggleTheme() {
-        var isDark = document.body.getAttribute('data-theme') === 'dark';
-        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        document.getElementById('themeToggle').textContent = isDark ? '🌙' : '☀️';
-    }
-
-    function switchMainTab(tabName, el) {
-        var tabs = document.querySelectorAll('.nav-tab');
-        for (var i = 0; i < tabs.length; i++) {
-            tabs[i].classList.remove('active');
-        }
-        el.classList.add('active');
-        var isBuilder = (tabName === 'builder');
-        document.getElementById('builderSection').style.display = isBuilder ? 'block' : 'none';
-        document.getElementById('upgradeSection').style.display = isBuilder ? 'none' : 'block';
-        if (!isBuilder) updateUpgradeAdvice();
-    }
-
-    function setStyle(style, el) {
-        var pills = document.querySelectorAll('.style-pill');
-        for (var i = 0; i < pills.length; i++) {
-            pills[i].classList.remove('active');
-        }
-        el.classList.add('active');
-        currentStyle = style;
-        recalculate();
-    }
-
-    function selectVariant(idx, el) {
-        var btns = document.querySelectorAll('.variant-btn');
-        for (var i = 0; i < btns.length; i++) {
-            btns[i].classList.remove('active');
-        }
-        el.classList.add('active');
-        currentVariant = idx;
-        recalculate();
-    }
+    var welcomeScreen = document.getElementById('welcomeScreen');
+    var appScreen = document.getElementById('appScreen');
+    var budgetSlider = document.getElementById('budgetSlider');
+    var budgetInput = document.getElementById('budgetInput');
+    var btnMonitor = document.getElementById('btnMonitor');
+    var storeModal = document.getElementById('storeModal');
 
     function formatNum(num) {
-        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
     }
 
     function openStoreModal(partTitle) {
@@ -1196,27 +1149,16 @@
         document.getElementById('linkAvito').href = 'https://www.avito.ru/rossiya?q=' + encoded;
         document.getElementById('linkAli').href = 'https://aliexpress.ru/wholesale?SearchText=' + encoded;
 
-        document.getElementById('storeModal').classList.add('open');
+        storeModal.style.display = 'flex';
     }
 
-    function closeStoreModal(e) {
-        if (e.target.id === 'storeModal') {
-            forceCloseModal();
-        }
-    }
-
-    function forceCloseModal() {
-        document.getElementById('storeModal').classList.remove('open');
-    }
-
-    function recalculate() {
-        var totalBudget = currentBudget;
-        var includeMonitor = document.getElementById('monitorToggle').checked;
+    function renderBuild() {
+        var totalBudget = state.budget;
         var pcBudget = totalBudget;
         var monitorText = "";
         var subNote = document.getElementById('subBudgetNote');
 
-        if (includeMonitor) {
+        if (state.monitor) {
             var monCost = totalBudget <= 70000 ? 12000 : (totalBudget <= 140000 ? 18000 : (totalBudget <= 260000 ? 30000 : 55000));
             pcBudget = Math.max(30000, totalBudget - monCost);
             subNote.style.display = 'block';
@@ -1236,29 +1178,33 @@
             }
         }
 
-        var build = selectedTier.variants[currentVariant];
-        activeBuildData = { build: build, totalBudget: totalBudget, monitorText: monitorText, includeMonitor: includeMonitor };
+        var build = selectedTier.variants[state.variant];
+        state.activeBuild = { build: build, totalBudget: totalBudget, monitorText: monitorText };
 
         document.getElementById('buildTitle').textContent = build.title;
         document.getElementById('buildFps').textContent = build.fps;
 
-        var prosHtml = '';
+        var prosList = document.getElementById('prosList');
+        prosList.innerHTML = '';
         for (var p = 0; p < build.pros.length; p++) {
-            prosHtml += '<li>• ' + build.pros[p] + '</li>';
+            var liP = document.createElement('li');
+            liP.textContent = '• ' + build.pros[p];
+            prosList.appendChild(liP);
         }
-        document.getElementById('prosList').innerHTML = prosHtml;
 
-        var consHtml = '';
+        var consList = document.getElementById('consList');
+        consList.innerHTML = '';
         for (var c = 0; c < build.cons.length; c++) {
-            consHtml += '<li>• ' + build.cons[c] + '</li>';
+            var liC = document.createElement('li');
+            liC.textContent = '• ' + build.cons[c];
+            consList.appendChild(liC);
         }
-        document.getElementById('consList').innerHTML = consHtml;
 
-        var caseDesc = currentStyle === 'white'
+        var caseDesc = state.style === 'white'
             ? build.psu + ' + Белый корпус ARGB + белый кулер'
             : build.psu + ' + Черный продуваемый корпус + кулер';
 
-        var gpuVal = (currentStyle === 'white' && build.gpu.indexOf('Встроенная') === -1)
+        var gpuVal = (state.style === 'white' && build.gpu.indexOf('Встроенная') === -1)
             ? build.gpu + ' (White)'
             : build.gpu;
 
@@ -1271,25 +1217,37 @@
             { icon: "🔋", name: "БП и корпус", val: caseDesc }
         ];
 
-        if (includeMonitor) {
+        if (state.monitor) {
             specs.push({ icon: "🖥", name: "Монитор и девайсы", val: monitorText });
         }
 
-        var specHtml = '';
+        var specList = document.getElementById('specList');
+        specList.innerHTML = '';
+
         for (var s = 0; s < specs.length; s++) {
-            var safeVal = specs[s].val.replace(/"/g, '').replace(/'/g, '');
-            specHtml += '<div class="spec-row" onclick="openStoreModal('' + safeVal + '')">' +
-                '<div class="spec-left">' +
-                    '<span class="spec-icon">' + specs[s].icon + '</span>' +
-                    '<span class="spec-title">' + specs[s].name + '</span>' +
-                '</div>' +
-                '<div class="spec-right">' +
-                    '<span class="spec-value">' + specs[s].val + '</span>' +
-                    '<span class="spec-search-hint">Выбрать магазин ↗</span>' +
-                '</div>' +
-            '</div>';
+            (function(item) {
+                var row = document.createElement('button');
+                row.type = 'button';
+                row.className = 'spec-row';
+
+                var left = document.createElement('div');
+                left.className = 'spec-left';
+                left.innerHTML = '<span class="spec-icon">' + item.icon + '</span><span class="spec-title">' + item.name + '</span>';
+
+                var right = document.createElement('div');
+                right.className = 'spec-right';
+                right.innerHTML = '<span class="spec-value">' + item.val + '</span><span class="spec-search-hint">Выбрать магазин ↗</span>';
+
+                row.appendChild(left);
+                row.appendChild(right);
+
+                row.addEventListener('click', function() {
+                    openStoreModal(item.val);
+                });
+
+                specList.appendChild(row);
+            })(specs[s]);
         }
-        document.getElementById('specList').innerHTML = specHtml;
     }
 
     function updateUpgradeAdvice() {
@@ -1315,25 +1273,135 @@
         }
     }
 
-    function buildShareText() {
-        var b = activeBuildData.build;
-        var text = "🖥 Сборка ПК (" + formatNum(activeBuildData.totalBudget) + " ₽)\n" +
+    function getShareText() {
+        var b = state.activeBuild.build;
+        var text = "🖥 Сборка ПК (" + formatNum(state.activeBuild.totalBudget) + " ₽)\n" +
                    "📌 " + b.title + " (" + b.fps + ")\n" +
-                   "🎨 Стиль: " + (currentStyle === 'white' ? 'Белый' : 'Черный') + "\n\n" +
+                   "🎨 Стиль: " + (state.style === 'white' ? 'Белый' : 'Черный') + "\n\n" +
                    "• Процессор: " + b.cpu + "\n" +
                    "• Видеокарта: " + b.gpu + "\n" +
                    "• Мат. плата: " + b.mb + "\n" +
                    "• ОЗУ: " + b.ram + "\n" +
                    "• SSD: " + b.ssd + "\n" +
                    "• БП и корпус: " + b.psu;
-        if (activeBuildData.includeMonitor) {
-            text += "\n• Монитор: " + activeBuildData.monitorText;
+        if (state.monitor) {
+            text += "\n• Монитор: " + state.activeBuild.monitorText;
         }
         return text;
     }
 
-    function copyBuild() {
-        var text = buildShareText();
+    document.getElementById('btnStart').addEventListener('click', function() {
+        welcomeScreen.style.display = 'none';
+        appScreen.style.display = 'block';
+        renderBuild();
+    });
+
+    document.getElementById('btnBack').addEventListener('click', function() {
+        appScreen.style.display = 'none';
+        welcomeScreen.style.display = 'flex';
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', function() {
+        var isDark = document.body.getAttribute('data-theme') === 'dark';
+        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        this.textContent = isDark ? '🌙' : '☀️';
+    });
+
+    document.getElementById('tabBuilder').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tabUpgrade').classList.remove('active');
+        document.getElementById('builderSection').style.display = 'block';
+        document.getElementById('upgradeSection').style.display = 'none';
+    });
+
+    document.getElementById('tabUpgrade').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('tabBuilder').classList.remove('active');
+        document.getElementById('builderSection').style.display = 'none';
+        document.getElementById('upgradeSection').style.display = 'block';
+        updateUpgradeAdvice();
+    });
+
+    budgetSlider.addEventListener('input', function() {
+        state.budget = Number(this.value);
+        budgetInput.value = state.budget;
+        renderBuild();
+    });
+
+    budgetInput.addEventListener('input', function() {
+        var val = Number(this.value);
+        if (val && val >= 25000) {
+            state.budget = val;
+            budgetSlider.value = Math.min(val, 500000);
+            renderBuild();
+        }
+    });
+
+    var presetChips = document.querySelectorAll('.preset-chip');
+    for (var i = 0; i < presetChips.length; i++) {
+        presetChips[i].addEventListener('click', function() {
+            var val = Number(this.getAttribute('data-budget'));
+            state.budget = val;
+            budgetInput.value = val;
+            budgetSlider.value = Math.min(val, 500000);
+            renderBuild();
+        });
+    }
+
+    document.getElementById('styleBlack').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('styleWhite').classList.remove('active');
+        state.style = 'black';
+        renderBuild();
+    });
+
+    document.getElementById('styleWhite').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('styleBlack').classList.remove('active');
+        state.style = 'white';
+        renderBuild();
+    });
+
+    btnMonitor.addEventListener('click', function() {
+        state.monitor = !state.monitor;
+        this.textContent = state.monitor ? 'Включено' : 'Выключено';
+        if (state.monitor) {
+            this.classList.add('active');
+        } else {
+            this.classList.remove('active');
+        }
+        renderBuild();
+    });
+
+    var variantBtns = document.querySelectorAll('.variant-btn');
+    for (var j = 0; j < variantBtns.length; j++) {
+        variantBtns[j].addEventListener('click', function() {
+            for (var k = 0; k < variantBtns.length; k++) {
+                variantBtns[k].classList.remove('active');
+            }
+            this.classList.add('active');
+            state.variant = Number(this.getAttribute('data-var'));
+            renderBuild();
+        });
+    }
+
+    document.getElementById('btnCloseModal').addEventListener('click', function() {
+        storeModal.style.display = 'none';
+    });
+
+    storeModal.addEventListener('click', function(e) {
+        if (e.target === storeModal) {
+            storeModal.style.display = 'none';
+        }
+    });
+
+    document.getElementById('oldCpu').addEventListener('change', updateUpgradeAdvice);
+    document.getElementById('oldGpu').addEventListener('change', updateUpgradeAdvice);
+    document.getElementById('upgBudget').addEventListener('change', updateUpgradeAdvice);
+
+    document.getElementById('btnCopy').addEventListener('click', function() {
+        var text = getShareText();
+        var btn = this;
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text);
         } else {
@@ -1344,23 +1412,24 @@
             document.execCommand("copy");
             document.body.removeChild(ta);
         }
-        var btn = document.getElementById('copyBtn');
         var orig = btn.innerHTML;
         btn.innerHTML = '✅ Скопировано!';
         setTimeout(function() { btn.innerHTML = orig; }, 2000);
-    }
+    });
 
-    function shareBuild() {
-        var text = encodeURIComponent(buildShareText());
+    document.getElementById('btnShare').addEventListener('click', function() {
+        var text = encodeURIComponent(getShareText());
         var url = 'https://t.me/share/url?url=&text=' + text;
         if (tg && tg.openTelegramLink) {
             tg.openTelegramLink(url);
         } else {
             window.open(url, '_blank');
         }
-    }
+    });
 
-    recalculate();
+    renderBuild();
+    updateUpgradeAdvice();
+});
 </script>
 </body>
 </html>
