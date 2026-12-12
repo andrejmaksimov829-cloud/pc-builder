@@ -15,7 +15,6 @@
             --accent-glow: rgba(37, 99, 235, 0.25);
             --border: #e2e8f0;
             --pill-bg: #eff6ff;
-            --bar-bg: #e2e8f0;
             --green: #10b981;
             --green-bg: rgba(16, 185, 129, 0.12);
             --red: #ef4444;
@@ -32,7 +31,6 @@
             --accent-glow: rgba(59, 130, 246, 0.35);
             --border: #232936;
             --pill-bg: #1e2534;
-            --bar-bg: #232936;
             --green: #34d399;
             --green-bg: rgba(52, 211, 153, 0.12);
             --red: #f87171;
@@ -62,7 +60,6 @@
             padding-bottom: 35px;
         }
 
-        /* Экран приветствия */
         .welcome-screen {
             display: flex;
             flex-direction: column;
@@ -71,7 +68,6 @@
             text-align: center;
             min-height: 84vh;
             padding: 16px 8px;
-            animation: fadeIn 0.4s ease;
         }
 
         .welcome-icon {
@@ -149,20 +145,15 @@
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 8px 25px var(--accent-glow);
-            transition: transform 0.15s ease;
+            position: relative;
+            z-index: 10;
+            touch-action: manipulation;
         }
 
         .start-btn:active { transform: scale(0.97); }
 
-        /* Основной экран */
         .app-screen {
             display: none;
-            animation: fadeIn 0.35s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .header {
@@ -196,7 +187,6 @@
         .icon-btn:active { transform: scale(0.92); }
         .header-title h1 { font-size: 18px; font-weight: 700; }
 
-        /* Верхние вкладки: Конфигуратор / Апгрейд */
         .nav-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -216,7 +206,6 @@
             font-weight: 700;
             border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
         }
 
         .nav-tab.active {
@@ -225,7 +214,6 @@
             box-shadow: 0 4px 12px var(--accent-glow);
         }
 
-        /* Блок ползунка */
         .slider-card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -293,7 +281,6 @@
 
         .preset-chip:active { transform: scale(0.95); border-color: var(--accent); }
 
-        /* Настройки: Стиль + Монитор */
         .options-card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -371,7 +358,6 @@
         input:checked + .slider-round { background-color: var(--accent); }
         input:checked + .slider-round:before { transform: translateX(20px); }
 
-        /* 3 Варианта сборки (Табы) */
         .variants-header {
             font-size: 12px;
             font-weight: 700;
@@ -396,7 +382,6 @@
             padding: 10px 6px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.2s ease;
             box-shadow: var(--shadow);
         }
 
@@ -409,7 +394,6 @@
         .v-name { font-size: 12px; font-weight: 700; color: var(--text); display: block; }
         .v-sub { font-size: 10px; color: var(--subtext); display: block; margin-top: 2px; }
 
-        /* Плюсы и минусы */
         .pros-cons-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -445,7 +429,6 @@
             color: var(--text);
         }
 
-        /* Карточка комплектующих */
         .build-card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -460,6 +443,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
+            gap: 8px;
         }
 
         .build-name { font-size: 16px; font-weight: 700; }
@@ -470,6 +454,7 @@
             background: var(--pill-bg);
             padding: 4px 8px;
             border-radius: 8px;
+            text-align: right;
         }
 
         .spec-list { display: flex; flex-direction: column; gap: 8px; }
@@ -482,7 +467,6 @@
             background: var(--bg);
             border-radius: 12px;
             cursor: pointer;
-            transition: transform 0.1s;
             gap: 8px;
         }
 
@@ -496,7 +480,6 @@
         .spec-value { font-size: 12.5px; font-weight: 600; display: block; line-height: 1.25; }
         .spec-search-hint { font-size: 10px; color: var(--accent); display: block; margin-top: 2px; }
 
-        /* Кнопки действий */
         .actions-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -519,7 +502,6 @@
         .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
         .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 6px 20px var(--accent-glow); }
 
-        /* Калькулятор апгрейда */
         .upgrade-section { display: none; }
         .select-group { margin-bottom: 14px; }
         .select-group label { display: block; font-size: 12px; font-weight: 600; color: var(--subtext); margin-bottom: 6px; }
@@ -548,7 +530,6 @@
 <body data-theme="dark">
 
 <div class="container">
-    <!-- ЭКРАН 1: ПРИВЕТСТВИЕ -->
     <div class="welcome-screen" id="welcomeScreen">
         <div class="welcome-icon">🖥️</div>
         <h1 class="welcome-title">PC Configurator Pro</h1>
@@ -569,47 +550,42 @@
             </div>
         </div>
 
-        <button class="start-btn" id="startBtn">🚀 Начать сборку</button>
+        <button type="button" class="start-btn" onclick="openBuilder()">🚀 Начать сборку</button>
     </div>
 
-    <!-- ЭКРАН 2: ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
     <div class="app-screen" id="appScreen">
         <div class="header">
             <div class="header-left">
-                <button class="icon-btn" id="backBtn" title="На главную">←</button>
+                <button type="button" class="icon-btn" onclick="closeBuilder()" title="На главную">←</button>
                 <div class="header-title">
                     <h1>PC Configurator</h1>
                 </div>
             </div>
-            <button class="icon-btn" id="themeToggle" title="Сменить тему">☀️</button>
+            <button type="button" class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Сменить тему">☀️</button>
         </div>
 
-        <!-- Переключение: Сборка с нуля / Апгрейд -->
         <div class="nav-tabs">
-            <button class="nav-tab active" data-tab="builder">🛠 Сборка ПК</button>
-            <button class="nav-tab" data-tab="upgrade">📈 Апгрейд ПК</button>
+            <button type="button" class="nav-tab active" data-tab="builder" onclick="switchMainTab('builder', this)">🛠 Сборка ПК</button>
+            <button type="button" class="nav-tab" data-tab="upgrade" onclick="switchMainTab('upgrade', this)">📈 Апгрейд ПК</button>
         </div>
 
-        <!-- РАЗДЕЛ 1: КОНФИГУРАТОР -->
         <div id="builderSection">
-            <!-- Ползунок бюджета -->
             <div class="slider-card">
                 <div class="budget-header">
                     <span class="budget-label">Общий бюджет</span>
                     <span class="budget-amount" id="budgetDisplay">50 000 ₽</span>
                 </div>
                 <div class="sub-budget-note" id="subBudgetNote">На системный блок: ~37 000 ₽ | Монитор и периферия: ~13 000 ₽</div>
-                <input type="range" id="budgetSlider" min="35000" max="220000" step="5000" value="50000">
+                <input type="range" id="budgetSlider" min="35000" max="220000" step="5000" value="50000" oninput="onSliderChange()">
                 <div class="presets-row">
-                    <button class="preset-chip" data-val="50000">50к</button>
-                    <button class="preset-chip" data-val="80000">80к</button>
-                    <button class="preset-chip" data-val="120000">120к</button>
-                    <button class="preset-chip" data-val="160000">160к</button>
-                    <button class="preset-chip" data-val="220000">220к</button>
+                    <button type="button" class="preset-chip" onclick="setPreset(50000)">50к</button>
+                    <button type="button" class="preset-chip" onclick="setPreset(80000)">80к</button>
+                    <button type="button" class="preset-chip" onclick="setPreset(120000)">120к</button>
+                    <button type="button" class="preset-chip" onclick="setPreset(160000)">160к</button>
+                    <button type="button" class="preset-chip" onclick="setPreset(220000)">220к</button>
                 </div>
             </div>
 
-            <!-- Опции: Цвет сборки и Монитор -->
             <div class="options-card">
                 <div class="option-row">
                     <div class="option-label">
@@ -617,8 +593,8 @@
                         <small>Меняет цвет деталей и подсветку</small>
                     </div>
                     <div class="style-pills">
-                        <button class="style-pill active" data-style="black">🖤 Черная</button>
-                        <button class="style-pill" data-style="white">🤍 Белая</button>
+                        <button type="button" class="style-pill active" onclick="setStyle('black', this)">🖤 Черная</button>
+                        <button type="button" class="style-pill" onclick="setStyle('white', this)">🤍 Белая</button>
                     </div>
                 </div>
                 <div class="option-row">
@@ -627,33 +603,31 @@
                         <small>Резервирует часть бюджета на экран</small>
                     </div>
                     <label class="switch">
-                        <input type="checkbox" id="monitorToggle">
+                        <input type="checkbox" id="monitorToggle" onchange="toggleMonitor()">
                         <span class="slider-round"></span>
                     </label>
                 </div>
             </div>
 
-            <!-- Выбор из 3 сборок -->
             <div class="variants-header">Выберите подход к сборке в этом бюджете:</div>
             <div class="variant-tabs">
-                <div class="variant-btn active" data-variant="0">
+                <div class="variant-btn active" onclick="selectVariant(0, this)">
                     <span class="v-icon">🎮</span>
                     <span class="v-name">Максимум FPS</span>
                     <span class="v-sub">Упор в видеокарту</span>
                 </div>
-                <div class="variant-btn" data-variant="1">
+                <div class="variant-btn" onclick="selectVariant(1, this)">
                     <span class="v-icon">⚖️</span>
                     <span class="v-name">Баланс и апгрейд</span>
                     <span class="v-sub">Свежая платформа</span>
                 </div>
-                <div class="variant-btn" data-variant="2">
+                <div class="variant-btn" onclick="selectVariant(2, this)">
                     <span class="v-icon">💻</span>
                     <span class="v-name">Работа и тишина</span>
                     <span class="v-sub">Мощный CPU + ОЗУ</span>
                 </div>
             </div>
 
-            <!-- Плюсы и минусы выбранного варианта -->
             <div class="pros-cons-grid">
                 <div class="pc-box pros">
                     <div class="pc-title">✅ Плюсы</div>
@@ -665,32 +639,26 @@
                 </div>
             </div>
 
-            <!-- Карточка комплектующих -->
             <div class="build-card">
                 <div class="build-head">
                     <span class="build-name" id="buildTitle">Игровой максимум</span>
                     <span class="build-fps" id="buildFps">~180 FPS в CS2</span>
                 </div>
-                
-                <div class="spec-list" id="specList">
-                    <!-- Заполняется скриптом -->
-                </div>
+                <div class="spec-list" id="specList"></div>
             </div>
 
-            <!-- Кнопки действий -->
             <div class="actions-grid">
-                <button class="action-btn btn-secondary" id="copyBtn">📋 Копировать</button>
-                <button class="action-btn btn-primary" id="shareBtn">📤 Поделиться</button>
+                <button type="button" class="action-btn btn-secondary" id="copyBtn" onclick="copyBuild()">📋 Копировать</button>
+                <button type="button" class="action-btn btn-primary" onclick="shareBuild()">📤 Поделиться</button>
             </div>
         </div>
 
-        <!-- РАЗДЕЛ 2: КАЛЬКУЛЯТОР АПГРЕЙДА -->
         <div class="upgrade-section" id="upgradeSection">
             <div class="build-card">
                 <div class="build-name" style="margin-bottom: 12px;">Что обновить в вашем текущем ПК?</div>
                 <div class="select-group">
                     <label>Ваш текущий процессор:</label>
-                    <select class="custom-select" id="oldCpu">
+                    <select class="custom-select" id="oldCpu" onchange="updateUpgradeAdvice()">
                         <option value="old_intel">Intel Core i3/i5 (8–11 поколение)</option>
                         <option value="old_ryzen">AMD Ryzen 5 1600 / 2600 / 3600</option>
                         <option value="mid_cpu">Intel Core i5-12400F / Ryzen 5 5600</option>
@@ -698,7 +666,7 @@
                 </div>
                 <div class="select-group">
                     <label>Ваша текущая видеокарта:</label>
-                    <select class="custom-select" id="oldGpu">
+                    <select class="custom-select" id="oldGpu" onchange="updateUpgradeAdvice()">
                         <option value="gtx10">GTX 1050 Ti / 1060 / 1650</option>
                         <option value="rtx20">GTX 1660 Super / RTX 2060 / RX 580</option>
                         <option value="rtx30">RTX 3060 / RX 6600</option>
@@ -706,7 +674,7 @@
                 </div>
                 <div class="select-group">
                     <label>Бюджет на апгрейд:</label>
-                    <select class="custom-select" id="upgBudget">
+                    <select class="custom-select" id="upgBudget" onchange="updateUpgradeAdvice()">
                         <option value="25000">До 25 000 ₽</option>
                         <option value="45000">До 45 000 ₽</option>
                         <option value="70000">До 70 000 ₽</option>
@@ -723,12 +691,25 @@
 </div>
 
 <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tg) {
+        try {
+            tg.ready();
+            tg.expand();
+        } catch (e) {}
+    }
 
-    // База данных: по 3 сборки на каждый ценовой диапазон
-    const tiers = [
+    function haptic(type) {
+        try {
+            if (tg && tg.HapticFeedback) {
+                if (type === 'select') tg.HapticFeedback.selectionChanged();
+                else if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+                else tg.HapticFeedback.impactOccurred('medium');
+            }
+        } catch (e) {}
+    }
+
+    var tiers = [
         {
             max: 55000,
             variants: [
@@ -895,131 +876,143 @@
         }
     ];
 
-    let currentVariant = 0;
-    let currentStyle = 'black';
-    let includeMonitor = false;
-    let activeBuildData = null;
+    var currentVariant = 0;
+    var currentStyle = 'black';
+    var includeMonitor = false;
+    var activeBuildData = null;
 
-    // Элементы
-    const welcomeScreen = document.getElementById('welcomeScreen');
-    const appScreen = document.getElementById('appScreen');
-    const slider = document.getElementById('budgetSlider');
-    const budgetDisplay = document.getElementById('budgetDisplay');
-    const subBudgetNote = document.getElementById('subBudgetNote');
-    const monitorToggle = document.getElementById('monitorToggle');
+    function openBuilder() {
+        document.getElementById('welcomeScreen').style.display = 'none';
+        document.getElementById('appScreen').style.display = 'block';
+        renderBuild();
+        haptic('impact');
+    }
 
-    // Навигация экранов
-    document.getElementById('startBtn').addEventListener('click', () => {
-        welcomeScreen.style.display = 'none';
-        appScreen.style.display = 'block';
-        if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-    });
+    function closeBuilder() {
+        document.getElementById('appScreen').style.display = 'none';
+        document.getElementById('welcomeScreen').style.display = 'flex';
+        haptic('select');
+    }
 
-    document.getElementById('backBtn').addEventListener('click', () => {
-        appScreen.style.display = 'none';
-        welcomeScreen.style.display = 'flex';
-    });
-
-    // Смена темы
-    document.getElementById('themeToggle').addEventListener('click', (e) => {
-        const isDark = document.body.getAttribute('data-theme') === 'dark';
+    function toggleTheme() {
+        var isDark = document.body.getAttribute('data-theme') === 'dark';
         document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        e.target.textContent = isDark ? '🌙' : '☀️';
-        if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-    });
+        document.getElementById('themeToggle').textContent = isDark ? '🌙' : '☀️';
+        haptic('select');
+    }
 
-    // Вкладки Сборка / Апгрейд
-    document.querySelectorAll('.nav-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            const isBuilder = tab.getAttribute('data-tab') === 'builder';
-            document.getElementById('builderSection').style.display = isBuilder ? 'block' : 'none';
-            document.getElementById('upgradeSection').style.display = isBuilder ? 'none' : 'block';
-            if (!isBuilder) updateUpgradeAdvice();
-        });
-    });
+    function switchMainTab(tabName, el) {
+        var tabs = document.querySelectorAll('.nav-tab');
+        for (var i = 0; i < tabs.length; i++) {
+            tabs[i].classList.remove('active');
+        }
+        el.classList.add('active');
+        var isBuilder = (tabName === 'builder');
+        document.getElementById('builderSection').style.display = isBuilder ? 'block' : 'none';
+        document.getElementById('upgradeSection').style.display = isBuilder ? 'none' : 'block';
+        if (!isBuilder) updateUpgradeAdvice();
+        haptic('select');
+    }
 
-    // Стиль (Черная / Белая)
-    document.querySelectorAll('.style-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-            document.querySelectorAll('.style-pill').forEach(p => p.classList.remove('active'));
-            pill.classList.add('active');
-            currentStyle = pill.getAttribute('data-style');
-            renderBuild();
-            if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-        });
-    });
-
-    // Монитор
-    monitorToggle.addEventListener('change', () => {
-        includeMonitor = monitorToggle.checked;
+    function setStyle(style, el) {
+        var pills = document.querySelectorAll('.style-pill');
+        for (var i = 0; i < pills.length; i++) {
+            pills[i].classList.remove('active');
+        }
+        el.classList.add('active');
+        currentStyle = style;
         renderBuild();
-        if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-    });
+        haptic('select');
+    }
 
-    // Выбор из 3 вариантов
-    document.querySelectorAll('.variant-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentVariant = Number(btn.getAttribute('data-variant'));
-            renderBuild();
-            if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-        });
-    });
-
-    // Быстрые чипы бюджета
-    document.querySelectorAll('.preset-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-            slider.value = chip.getAttribute('data-val');
-            renderBuild();
-            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-        });
-    });
-
-    slider.addEventListener('input', () => {
+    function toggleMonitor() {
+        includeMonitor = document.getElementById('monitorToggle').checked;
         renderBuild();
-        if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
-    });
+        haptic('select');
+    }
+
+    function selectVariant(idx, el) {
+        var btns = document.querySelectorAll('.variant-btn');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.remove('active');
+        }
+        el.classList.add('active');
+        currentVariant = idx;
+        renderBuild();
+        haptic('select');
+    }
+
+    function setPreset(val) {
+        document.getElementById('budgetSlider').value = val;
+        renderBuild();
+        haptic('select');
+    }
+
+    function onSliderChange() {
+        renderBuild();
+        haptic('select');
+    }
+
+    function formatNum(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
 
     function renderBuild() {
-        const totalBudget = Number(slider.value);
-        budgetDisplay.textContent = totalBudget.toLocaleString('ru-RU') + ' ₽';
+        var totalBudget = Number(document.getElementById('budgetSlider').value);
+        document.getElementById('budgetDisplay').textContent = formatNum(totalBudget) + ' ₽';
 
-        let pcBudget = totalBudget;
-        let monitorText = "";
+        var pcBudget = totalBudget;
+        var monitorText = "";
+        var subNote = document.getElementById('subBudgetNote');
 
         if (includeMonitor) {
-            const monCost = totalBudget <= 70000 ? 12000 : (totalBudget <= 130000 ? 18000 : 28000);
+            var monCost = totalBudget <= 70000 ? 12000 : (totalBudget <= 130000 ? 18000 : 28000);
             pcBudget = Math.max(35000, totalBudget - monCost);
-            subBudgetNote.style.display = 'block';
-            subBudgetNote.textContent = `На системный блок: ~${pcBudget.toLocaleString('ru-RU')} ₽ | Монитор и девайсы: ~${monCost.toLocaleString('ru-RU')} ₽`;
-            monitorText = totalBudget <= 70000 ? "24" Full HD IPS 100 Гц + клава/мышь" :
-                          (totalBudget <= 130000 ? "24" Full HD IPS 165 Гц + девайсы" : "27" 2K IPS 165+ Гц + механика");
+            subNote.style.display = 'block';
+            subNote.textContent = 'На системный блок: ~' + formatNum(pcBudget) + ' ₽ | Монитор и девайсы: ~' + formatNum(monCost) + ' ₽';
+            monitorText = totalBudget <= 70000 ? '24" Full HD IPS 100 Гц + клава/мышь' :
+                          (totalBudget <= 130000 ? '24" Full HD IPS 165 Гц + девайсы' : '27" 2K IPS 165+ Гц + механика');
         } else {
-            subBudgetNote.style.display = 'none';
+            subNote.style.display = 'none';
         }
 
-        const tier = tiers.find(t => pcBudget <= t.max) || tiers[tiers.length - 1];
-        const build = tier.variants[currentVariant];
-        activeBuildData = { build, totalBudget, monitorText };
+        var selectedTier = tiers[tiers.length - 1];
+        for (var i = 0; i < tiers.length; i++) {
+            if (pcBudget <= tiers[i].max) {
+                selectedTier = tiers[i];
+                break;
+            }
+        }
+
+        var build = selectedTier.variants[currentVariant];
+        activeBuildData = { build: build, totalBudget: totalBudget, monitorText: monitorText };
 
         document.getElementById('buildTitle').textContent = build.title;
         document.getElementById('buildFps').textContent = build.fps;
 
-        // Плюсы и минусы
-        document.getElementById('prosList').innerHTML = build.pros.map(p => `<li>• ${p}</li>`).join('');
-        document.getElementById('consList').innerHTML = build.cons.map(c => `<li>• ${c}</li>`).join('');
+        var prosHtml = '';
+        for (var p = 0; p < build.pros.length; p++) {
+            prosHtml += '<li>• ' + build.pros[p] + '</li>';
+        }
+        document.getElementById('prosList').innerHTML = prosHtml;
 
-        // Эстетика корпуса
-        const caseDesc = currentStyle === 'white'
-            ? `${build.psu} + Белый корпус ARGB + белый кулер`
-            : `${build.psu} + Черный продуваемый корпус + кулер`;
+        var consHtml = '';
+        for (var c = 0; c < build.cons.length; c++) {
+            consHtml += '<li>• ' + build.cons[c] + '</li>';
+        }
+        document.getElementById('consList').innerHTML = consHtml;
 
-        const specs = [
+        var caseDesc = currentStyle === 'white'
+            ? build.psu + ' + Белый корпус ARGB + белый кулер'
+            : build.psu + ' + Черный продуваемый корпус + кулер';
+
+        var gpuVal = (currentStyle === 'white' && build.gpu.indexOf('Встроенная') === -1)
+            ? build.gpu + ' (White)'
+            : build.gpu;
+
+        var specs = [
             { icon: "🧠", name: "Процессор", val: build.cpu },
-            { icon: "🎮", name: "Видеокарта", val: currentStyle === 'white' && !build.gpu.includes('Встроенная') ? build.gpu + " (White)" : build.gpu },
+            { icon: "🎮", name: "Видеокарта", val: gpuVal },
             { icon: "🔌", name: "Мат. плата", val: build.mb },
             { icon: "⚡", name: "ОЗУ", val: build.ram },
             { icon: "💾", name: "SSD диск", val: build.ssd },
@@ -1030,38 +1023,38 @@
             specs.push({ icon: "🖥", name: "Монитор и девайсы", val: monitorText });
         }
 
-        const specListEl = document.getElementById('specList');
-        specListEl.innerHTML = specs.map(s => `
-            <div class="spec-row" onclick="searchPart('${s.val.replace(/'/g, '')}')">
-                <div class="spec-left">
-                    <span class="spec-icon">${s.icon}</span>
-                    <span class="spec-title">${s.name}</span>
-                </div>
-                <div class="spec-right">
-                    <span class="spec-value">${s.val}</span>
-                    <span class="spec-search-hint">Найти цену ↗</span>
-                </div>
-            </div>
-        `).join('');
+        var specHtml = '';
+        for (var s = 0; s < specs.length; s++) {
+            var safeQuery = specs[s].val.replace(/"/g, '').replace(/'/g, '');
+            specHtml += '<div class="spec-row" onclick="searchPart('' + safeQuery + '')">' +
+                '<div class="spec-left">' +
+                    '<span class="spec-icon">' + specs[s].icon + '</span>' +
+                    '<span class="spec-title">' + specs[s].name + '</span>' +
+                '</div>' +
+                '<div class="spec-right">' +
+                    '<span class="spec-value">' + specs[s].val + '</span>' +
+                    '<span class="spec-search-hint">Найти цену ↗</span>' +
+                '</div>' +
+            '</div>';
+        }
+        document.getElementById('specList').innerHTML = specHtml;
     }
 
-    // Поиск детали в Яндекс Маркете / поиске при нажатии
-    window.searchPart = function(query) {
-        const cleanQuery = query.split('+')[0].replace('(White)', '').trim();
-        const url = `https://market.yandex.ru/search?text=${encodeURIComponent(cleanQuery)}`;
-        if (tg.openLink) {
+    function searchPart(query) {
+        var cleanQuery = query.split('+')[0].replace('(White)', '').trim();
+        var url = 'https://market.yandex.ru/search?text=' + encodeURIComponent(cleanQuery);
+        if (tg && tg.openLink) {
             tg.openLink(url);
         } else {
             window.open(url, '_blank');
         }
-    };
+    }
 
-    // Логика калькулятора апгрейда
     function updateUpgradeAdvice() {
-        const cpu = document.getElementById('oldCpu').value;
-        const gpu = document.getElementById('oldGpu').value;
-        const budget = document.getElementById('upgBudget').value;
-        const textEl = document.getElementById('upgradeText');
+        var cpu = document.getElementById('oldCpu').value;
+        var gpu = document.getElementById('oldGpu').value;
+        var budget = document.getElementById('upgBudget').value;
+        var textEl = document.getElementById('upgradeText');
 
         if (gpu === 'gtx10') {
             if (budget === '25000') {
@@ -1080,39 +1073,51 @@
         }
     }
 
-    document.getElementById('oldCpu').addEventListener('change', updateUpgradeAdvice);
-    document.getElementById('oldGpu').addEventListener('change', updateUpgradeAdvice);
-    document.getElementById('upgBudget').addEventListener('change', updateUpgradeAdvice);
-
-    // Копирование и отправка
     function buildShareText() {
-        const { build, totalBudget, monitorText } = activeBuildData;
-        let text = `🖥 Сборка ПК (${totalBudget.toLocaleString('ru-RU')} ₽)\n` +
-                   `📌 ${build.title} (${build.fps})\n` +
-                   `🎨 Стиль: ${currentStyle === 'white' ? 'Белый' : 'Черный'}\n\n` +
-                   `• Процессор: ${build.cpu}\n` +
-                   `• Видеокарта: ${build.gpu}\n` +
-                   `• Мат. плата: ${build.mb}\n` +
-                   `• ОЗУ: ${build.ram}\n` +
-                   `• SSD: ${build.ssd}\n` +
-                   `• БП и корпус: ${build.psu}`;
-        if (includeMonitor) text += `\n• Монитор: ${monitorText}`;
+        var b = activeBuildData.build;
+        var text = "🖥 Сборка ПК (" + formatNum(activeBuildData.totalBudget) + " ₽)\n" +
+                   "📌 " + b.title + " (" + b.fps + ")\n" +
+                   "🎨 Стиль: " + (currentStyle === 'white' ? 'Белый' : 'Черный') + "\n\n" +
+                   "• Процессор: " + b.cpu + "\n" +
+                   "• Видеокарта: " + b.gpu + "\n" +
+                   "• Мат. плата: " + b.mb + "\n" +
+                   "• ОЗУ: " + b.ram + "\n" +
+                   "• SSD: " + b.ssd + "\n" +
+                   "• БП и корпус: " + b.psu;
+        if (includeMonitor) {
+            text += "\n• Монитор: " + activeBuildData.monitorText;
+        }
         return text;
     }
 
-    document.getElementById('copyBtn').addEventListener('click', (e) => {
-        navigator.clipboard.writeText(buildShareText()).then(() => {
-            const orig = e.target.innerHTML;
-            e.target.innerHTML = '✅ Скопировано!';
-            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-            setTimeout(() => e.target.innerHTML = orig, 2000);
-        });
-    });
+    function copyBuild() {
+        var text = buildShareText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text);
+        } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+        }
+        var btn = document.getElementById('copyBtn');
+        var orig = btn.innerHTML;
+        btn.innerHTML = '✅ Скопировано!';
+        haptic('success');
+        setTimeout(function() { btn.innerHTML = orig; }, 2000);
+    }
 
-    document.getElementById('shareBtn').addEventListener('click', () => {
-        const text = encodeURIComponent(buildShareText());
-        tg.openTelegramLink(`https://t.me/share/url?url=&text=${text}`);
-    });
+    function shareBuild() {
+        var text = encodeURIComponent(buildShareText());
+        var url = 'https://t.me/share/url?url=&text=' + text;
+        if (tg && tg.openTelegramLink) {
+            tg.openTelegramLink(url);
+        } else {
+            window.open(url, '_blank');
+        }
+    }
 
     renderBuild();
 </script>
