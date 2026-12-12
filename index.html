@@ -239,12 +239,40 @@
         .budget-header {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: center;
             margin-bottom: 10px;
+            gap: 8px;
         }
 
-        .budget-label { font-size: 12px; font-weight: 500; color: var(--subtext); }
-        .budget-amount { font-size: 25px; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+        .budget-label { font-size: 12px; font-weight: 600; color: var(--subtext); }
+
+        .budget-input-wrap {
+            display: flex;
+            align-items: center;
+            background: var(--bg);
+            border: 1.5px solid var(--accent);
+            border-radius: 12px;
+            padding: 4px 10px;
+        }
+
+        .budget-num-input {
+            width: 110px;
+            border: none;
+            background: transparent;
+            color: var(--accent);
+            font-size: 20px;
+            font-weight: 800;
+            text-align: right;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .budget-currency {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-left: 4px;
+        }
 
         .sub-budget-note {
             font-size: 11px;
@@ -256,17 +284,18 @@
         input[type=range] {
             -webkit-appearance: none;
             width: 100%;
-            height: 6px;
+            height: 8px;
             background: var(--border);
             border-radius: 5px;
             outline: none;
+            margin: 6px 0;
         }
 
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 24px;
-            height: 24px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             background: var(--accent);
             cursor: pointer;
@@ -276,7 +305,7 @@
         .presets-row {
             display: flex;
             gap: 6px;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         .preset-chip {
@@ -284,9 +313,9 @@
             background: var(--bg);
             border: 1px solid var(--border);
             color: var(--text);
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
-            padding: 6px 4px;
+            padding: 7px 2px;
             border-radius: 9px;
             cursor: pointer;
             text-align: center;
@@ -482,7 +511,6 @@
             cursor: pointer;
             gap: 8px;
             border: 1px solid transparent;
-            transition: border-color 0.15s, transform 0.1s;
         }
 
         .spec-row:active { transform: scale(0.98); border-color: var(--accent); }
@@ -517,7 +545,6 @@
         .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
         .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 6px 20px var(--accent-glow); }
 
-        /* Модальное окно выбора площадки */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -526,7 +553,6 @@
             z-index: 100;
             align-items: flex-end;
             justify-content: center;
-            backdrop-filter: blur(3px);
         }
 
         .modal-backdrop.open {
@@ -542,12 +568,6 @@
             padding: 20px 18px 28px;
             border-top: 1px solid var(--border);
             box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
-            animation: slideUp 0.25s ease;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
         }
 
         .modal-drag {
@@ -594,11 +614,6 @@
             font-size: 14px;
         }
 
-        .store-btn:active {
-            transform: scale(0.98);
-            border-color: var(--accent);
-        }
-
         .store-left {
             display: flex;
             align-items: center;
@@ -641,7 +656,6 @@
             cursor: pointer;
         }
 
-        /* Калькулятор апгрейда */
         .upgrade-section { display: none; }
         .select-group { margin-bottom: 14px; }
         .select-group label { display: block; font-size: 12px; font-weight: 600; color: var(--subtext); margin-bottom: 6px; }
@@ -672,11 +686,10 @@
 <div class="container">
     <input type="checkbox" id="screen-toggle">
 
-    <!-- ЭКРАН 1: ПРИВЕТСТВИЕ -->
     <div class="welcome-screen">
         <div class="welcome-icon">🖥️</div>
         <h1 class="welcome-title">PC Configurator Pro</h1>
-        <p class="welcome-desc">Сравнивайте 3 варианта сборки под один бюджет с плюсами, минусами и поиском цен на Авито, АлиЭкспресс и Яндекс Маркете</p>
+        <p class="welcome-desc">Сравнивайте 3 варианта сборки под любой бюджет с плюсами, минусами и поиском цен на Авито, АлиЭкспресс и Яндекс Маркете</p>
 
         <div class="welcome-features">
             <div class="wf-item">
@@ -684,19 +697,18 @@
                 <span><b>3 сборки на выбор</b> в каждом бюджете + разбор плюсов и минусов</span>
             </div>
             <div class="wf-item">
+                <div class="wf-dot">♾️</div>
+                <span>Ползунок до 500к + <b>ручной ввод любого бюджета</b> без ограничений</span>
+            </div>
+            <div class="wf-item">
                 <div class="wf-dot">🛒</div>
                 <span>Выбор магазина для каждой детали: <b>Я.Маркет, Авито, AliExpress</b></span>
             </div>
-            <div class="wf-item">
-                <div class="wf-dot">🎨</div>
-                <span>Выбор стиля <b>Черная / Белая сборка</b>, учет <b>монитора</b> и гид апгрейда</span>
-            </div>
         </div>
 
-        <label for="screen-toggle" class="start-btn" onclick="renderBuild()">🚀 Начать сборку</label>
+        <label for="screen-toggle" class="start-btn" onclick="updateFromSlider()">🚀 Начать сборку</label>
     </div>
 
-    <!-- ЭКРАН 2: КОНФИГУРАТОР -->
     <div class="app-screen">
         <div class="header">
             <div class="header-left">
@@ -716,17 +728,22 @@
         <div id="builderSection">
             <div class="slider-card">
                 <div class="budget-header">
-                    <span class="budget-label">Общий бюджет</span>
-                    <span class="budget-amount" id="budgetDisplay">50 000 ₽</span>
+                    <div>
+                        <span class="budget-label">Бюджет (ползунок или ввод)</span>
+                    </div>
+                    <div class="budget-input-wrap">
+                        <input type="number" class="budget-num-input" id="budgetInput" value="50000" min="25000" step="1000" oninput="updateFromInput()">
+                        <span class="budget-currency">₽</span>
+                    </div>
                 </div>
-                <div class="sub-budget-note" id="subBudgetNote">На системный блок: ~37 000 ₽ | Монитор и периферия: ~13 000 ₽</div>
-                <input type="range" id="budgetSlider" min="35000" max="220000" step="5000" value="50000" oninput="renderBuild()">
+                <div class="sub-budget-note" id="subBudgetNote"></div>
+                <input type="range" id="budgetSlider" min="30000" max="500000" step="5000" value="50000" oninput="updateFromSlider()" onchange="updateFromSlider()">
                 <div class="presets-row">
-                    <button type="button" class="preset-chip" onclick="setPreset(50000)">50к</button>
-                    <button type="button" class="preset-chip" onclick="setPreset(80000)">80к</button>
-                    <button type="button" class="preset-chip" onclick="setPreset(120000)">120к</button>
-                    <button type="button" class="preset-chip" onclick="setPreset(160000)">160к</button>
-                    <button type="button" class="preset-chip" onclick="setPreset(220000)">220к</button>
+                    <button type="button" class="preset-chip" onclick="setBudget(50000)">50к</button>
+                    <button type="button" class="preset-chip" onclick="setBudget(90000)">90к</button>
+                    <button type="button" class="preset-chip" onclick="setBudget(150000)">150к</button>
+                    <button type="button" class="preset-chip" onclick="setBudget(250000)">250к</button>
+                    <button type="button" class="preset-chip" onclick="setBudget(400000)">400к+</button>
                 </div>
             </div>
 
@@ -747,7 +764,7 @@
                         <small>Резервирует часть бюджета на экран</small>
                     </div>
                     <label class="switch">
-                        <input type="checkbox" id="monitorToggle" onchange="renderBuild()">
+                        <input type="checkbox" id="monitorToggle" onchange="recalculate()">
                         <span class="slider-round"></span>
                     </label>
                 </div>
@@ -834,7 +851,6 @@
     </div>
 </div>
 
-<!-- ВСПЛЫВАЮЩЕЕ ОКНО ВЫБОРА МАГАЗИНА -->
 <div class="modal-backdrop" id="storeModal" onclick="closeStoreModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
         <div class="modal-drag"></div>
@@ -881,8 +897,9 @@
 </div>
 
 <script>
-    var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-    if (tg) {
+    var tg = null;
+    if (window.Telegram && window.Telegram.WebApp) {
+        tg = window.Telegram.WebApp;
         try {
             tg.ready();
             tg.expand();
@@ -932,7 +949,7 @@
             ]
         },
         {
-            max: 90000,
+            max: 95000,
             variants: [
                 {
                     title: "Максимум FPS (Народный хит)",
@@ -973,7 +990,7 @@
             ]
         },
         {
-            max: 140000,
+            max: 155000,
             variants: [
                 {
                     title: "Максимум FPS (2K Ультра гейминг)",
@@ -1014,12 +1031,12 @@
             ]
         },
         {
-            max: 220000,
+            max: 260000,
             variants: [
                 {
-                    title: "Абсолютный игровой флагман",
+                    title: "Предтоповый игровой флагман",
                     fps: "CS2: 450+ FPS | 2K/4K Ультра: ~135 FPS",
-                    pros: ["Лучший игровой процессор 7800X3D", "Предтоповая RTX 4070 Ti Super 16 ГБ", "Максимальный FPS в любых играх"],
+                    pros: ["Лучший игровой процессор 7800X3D", "Мощная RTX 4070 Ti Super 16 ГБ", "Максимальный FPS в 2K и 4K"],
                     cons: ["Высокая цена сборки", "Избыточен для Full HD мониторов"],
                     cpu: "AMD Ryzen 7 7800X3D",
                     gpu: "GeForce RTX 4070 Ti Super 16 ГБ",
@@ -1030,11 +1047,11 @@
                 },
                 {
                     title: "Универсал 4K + Стриминг",
-                    fps: "4K Ультра: ~120 FPS | Стрим без лагов",
-                    pros: ["12 ядер Ryzen 9 7900 для стримов", "64 ГБ быстрой памяти DDR5", "СЖО (водяное охлаждение) в комплекте"],
-                    cons: ["В чистых играх чуть уступает 7800X3D", "Сложнее обслуживание СЖО через 3–4 года"],
+                    fps: "4K Ультра: ~125 FPS | Стрим без лагов",
+                    pros: ["12 ядер Ryzen 9 7900 для стримов", "64 ГБ быстрой памяти DDR5", "СЖО (водяное охлаждение) 360мм"],
+                    cons: ["В чистых играх чуть уступает 7800X3D", "Требует просторного корпуса"],
                     cpu: "AMD Ryzen 9 7900",
-                    gpu: "GeForce RTX 4070 Ti Super 16 ГБ",
+                    gpu: "GeForce RTX 4080 Super 16 ГБ",
                     mb: "X670 / B650E",
                     ram: "64 ГБ DDR5 6000 МГц",
                     ssd: "2 ТБ быстрый NVMe",
@@ -1044,13 +1061,54 @@
                     title: "Студийная рабочая станция",
                     fps: "Рендер / Монтаж / LLM: Топ уровень",
                     pros: ["20-ядерный Intel Core i7-14700K", "64 ГБ ОЗУ + 4 ТБ быстрых SSD", "Аппаратное ускорение видео QuickSync"],
-                    cons: ["Высокое тепловыделение под нагрузкой", "Платформа LGA 1700 завершена"],
+                    cons: ["Высокое тепловыделение под нагрузкой", "Нужна качественная СЖО"],
                     cpu: "Intel Core i7-14700K",
-                    gpu: "GeForce RTX 4070 Ti Super 16 ГБ",
+                    gpu: "GeForce RTX 4080 Super 16 ГБ",
                     mb: "Z790 с усиленным VRM",
                     ram: "64 ГБ DDR5 6000 МГц",
                     ssd: "2 ТБ NVMe + 2 ТБ под проекты",
-                    psu: "850W Gold ATX 3.0"
+                    psu: "1000W Gold ATX 3.0"
+                }
+            ]
+        },
+        {
+            max: 999999999,
+            variants: [
+                {
+                    title: "Абсолютный 4K Ультра без лимитов",
+                    fps: "4K Ультра + Ray Tracing: 140+ FPS",
+                    pros: ["Бескомпромиссная RTX 4090 24 ГБ", "Флагманский Ryzen 7 9800X3D / 7800X3D", "Тянет любые игры в нативном 4K"],
+                    cons: ["Огромные габариты и вес видеокарты", "Высокое энергопотребление всей системы"],
+                    cpu: "AMD Ryzen 7 9800X3D",
+                    gpu: "GeForce RTX 4090 24 ГБ",
+                    mb: "X670E / X870E Флагман",
+                    ram: "64 ГБ DDR5 6000 МГц CL30",
+                    ssd: "4 ТБ NVMe PCIe 4.0 (7000+ МБ/с)",
+                    psu: "1000W–1200W Platinum ATX 3.0"
+                },
+                {
+                    title: "Экстрим-сборка 4K + Стриминг + VR",
+                    fps: "4K 144Hz + VR Ультра: Максимум",
+                    pros: ["16 ядер / 32 потока Ryzen 9 7950X3D", "64 ГБ DDR5 + кастомная или 360мм СЖО", "Запас актуальности на 5–7 лет"],
+                    cons: ["Требует тонкой настройки парковки ядер", "Очень высокая стоимость"],
+                    cpu: "AMD Ryzen 9 7950X3D",
+                    gpu: "GeForce RTX 4090 24 ГБ",
+                    mb: "X670E с мощнейшим питанием",
+                    ram: "64 ГБ DDR5 6000 МГц",
+                    ssd: "4 ТБ быстрый NVMe",
+                    psu: "1200W Platinum ATX 3.0"
+                },
+                {
+                    title: "AI-станция / 3D-рендер / Монтаж 8K",
+                    fps: "Нейросети и 3D-графика: Студийный топ",
+                    pros: ["24-ядерный Core i9-14900K / Ultra 9", "128 ГБ оперативной памяти DDR5", "24 ГБ VRAM у RTX 4090 для локальных LLM"],
+                    cons: ["Максимальное тепловыделение (нужна топовая СЖО)", "Высокая нагрузка на электросеть"],
+                    cpu: "Intel Core i9-14900K",
+                    gpu: "GeForce RTX 4090 24 ГБ",
+                    mb: "Z790 Флагман",
+                    ram: "128 ГБ DDR5 5600 МГц",
+                    ssd: "4 ТБ NVMe + 4 ТБ под проекты",
+                    psu: "1200W Platinum ATX 3.0"
                 }
             ]
         }
@@ -1058,7 +1116,34 @@
 
     var currentVariant = 0;
     var currentStyle = 'black';
+    var currentBudget = 50000;
     var activeBuildData = null;
+
+    function updateFromSlider() {
+        var slider = document.getElementById('budgetSlider');
+        currentBudget = Number(slider.value);
+        document.getElementById('budgetInput').value = currentBudget;
+        recalculate();
+    }
+
+    function updateFromInput() {
+        var inp = document.getElementById('budgetInput');
+        var val = Number(inp.value);
+        if (!val || val < 25000) {
+            val = 25000;
+        }
+        currentBudget = val;
+        var slider = document.getElementById('budgetSlider');
+        slider.value = Math.min(val, 500000);
+        recalculate();
+    }
+
+    function setBudget(val) {
+        currentBudget = val;
+        document.getElementById('budgetInput').value = val;
+        document.getElementById('budgetSlider').value = Math.min(val, 500000);
+        recalculate();
+    }
 
     function toggleTheme() {
         var isDark = document.body.getAttribute('data-theme') === 'dark';
@@ -1085,7 +1170,7 @@
         }
         el.classList.add('active');
         currentStyle = style;
-        renderBuild();
+        recalculate();
     }
 
     function selectVariant(idx, el) {
@@ -1095,12 +1180,7 @@
         }
         el.classList.add('active');
         currentVariant = idx;
-        renderBuild();
-    }
-
-    function setPreset(val) {
-        document.getElementById('budgetSlider').value = val;
-        renderBuild();
+        recalculate();
     }
 
     function formatNum(num) {
@@ -1129,22 +1209,21 @@
         document.getElementById('storeModal').classList.remove('open');
     }
 
-    function renderBuild() {
-        var totalBudget = Number(document.getElementById('budgetSlider').value);
-        document.getElementById('budgetDisplay').textContent = formatNum(totalBudget) + ' ₽';
-
+    function recalculate() {
+        var totalBudget = currentBudget;
         var includeMonitor = document.getElementById('monitorToggle').checked;
         var pcBudget = totalBudget;
         var monitorText = "";
         var subNote = document.getElementById('subBudgetNote');
 
         if (includeMonitor) {
-            var monCost = totalBudget <= 70000 ? 12000 : (totalBudget <= 130000 ? 18000 : 28000);
-            pcBudget = Math.max(35000, totalBudget - monCost);
+            var monCost = totalBudget <= 70000 ? 12000 : (totalBudget <= 140000 ? 18000 : (totalBudget <= 260000 ? 30000 : 55000));
+            pcBudget = Math.max(30000, totalBudget - monCost);
             subNote.style.display = 'block';
             subNote.textContent = 'На системный блок: ~' + formatNum(pcBudget) + ' ₽ | Монитор и девайсы: ~' + formatNum(monCost) + ' ₽';
             monitorText = totalBudget <= 70000 ? '24" Full HD IPS 100 Гц + клава/мышь' :
-                          (totalBudget <= 130000 ? '24" Full HD IPS 165 Гц + девайсы' : '27" 2K IPS 165+ Гц + механика');
+                          (totalBudget <= 140000 ? '24" Full HD IPS 165 Гц + девайсы' :
+                          (totalBudget <= 260000 ? '27" 2K IPS 165+ Гц + механика' : '27"-32" 4K OLED/IPS 144+ Гц + топ девайсы'));
         } else {
             subNote.style.display = 'none';
         }
@@ -1281,7 +1360,7 @@
         }
     }
 
-    renderBuild();
+    recalculate();
 </script>
 </body>
 </html>
