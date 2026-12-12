@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Подбор ПК</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #18222d);
+            color: var(--tg-theme-text-color, #ffffff);
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container { max-width: 500px; margin: 0 auto; }
+        h2 { text-align: center; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: var(--tg-theme-hint-color, #8e98a3); font-size: 14px; margin-bottom: 25px; }
+        
+        .slider-box {
+            background: var(--tg-theme-secondary-bg-color, #232e3c);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .budget-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--tg-theme-button-color, #3390ec);
+            margin-bottom: 15px;
+        }
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--tg-theme-button-color, #3390ec);
+            height: 8px;
+            cursor: pointer;
+        }
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--tg-theme-hint-color, #8e98a3);
+            margin-top: 8px;
+        }
+
+        .build-card {
+            background: var(--tg-theme-secondary-bg-color, #232e3c);
+            padding: 20px;
+            border-radius: 16px;
+        }
+        .build-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+        .part-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .part-name { color: var(--tg-theme-hint-color, #8e98a3); }
+        .part-val { font-weight: 500; text-align: right; max-width: 65%; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Конфигуратор ПК</h2>
+    <div class="subtitle">Передвигайте ползунок для подбора оптимальной сборки</div>
+
+    <div class="slider-box">
+        <div class="budget-value" id="budgetText">50 000 ₽</div>
+        <input type="range" id="budgetSlider" min="25000" max="200000" step="5000" value="50000">
+        <div class="range-labels">
+            <span>25 000 ₽</span>
+            <span>200 000 ₽</span>
+        </div>
+    </div>
+
+    <div class="build-card" id="buildCard">
+        <div class="build-title" id="buildTitle">Базовый игровой ПК</div>
+        <div class="part-item"><span class="part-name">Процессор:</span><span class="part-val" id="cpu">-</span></div>
+        <div class="part-item"><span class="part-name">Видеокарта:</span><span class="part-val" id="gpu">-</span></div>
+        <div class="part-item"><span class="part-name">Мат. плата:</span><span class="part-val" id="mb">-</span></div>
+        <div class="part-item"><span class="part-name">ОЗУ:</span><span class="part-val" id="ram">-</span></div>
+        <div class="part-item"><span class="part-name">Накопитель:</span><span class="part-val" id="ssd">-</span></div>
+        <div class="part-item"><span class="part-name">Блок питания:</span><span class="part-val" id="psu">-</span></div>
+    </div>
+</div>
+
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.expand(); // Раскрываем на весь экран
+
+    const builds = [
+        {
+            max: 35000,
+            title: "Офис и легкие игры (без видеокарты)",
+            cpu: "AMD Ryzen 5 5600G (встроенная графика)",
+            gpu: "Встроенная Radeon Vega 7",
+            mb: "B450M (AM4)",
+            ram: "16 ГБ DDR4 (2x8 ГБ) 3200 МГц",
+            ssd: "512 ГБ NVMe M.2",
+            psu: "500W (80+ Bronze)"
+        },
+        {
+            max: 60000,
+            title: "Народный Full HD гейминг",
+            cpu: "AMD Ryzen 5 5600",
+            gpu: "RX 6600 8 ГБ / RTX 3060 12 ГБ",
+            mb: "B550M (AM4)",
+            ram: "16 ГБ DDR4 (2x8 ГБ) 3200 МГц",
+            ssd: "1 ТБ NVMe M.2",
+            psu: "600W (80+ Bronze)"
+        },
+        {
+            max: 95000,
+            title: "Уверенный Full HD / Начальный 2K",
+            cpu: "Intel Core i5-12400F / Ryzen 5 7500F",
+            gpu: "RTX 4060 / RX 7700 XT",
+            mb: "B760M / B650M",
+            ram: "32 ГБ DDR5 (2x16 ГБ) 5600 МГц",
+            ssd: "1 ТБ NVMe PCIe 4.0",
+            psu: "650W (80+ Bronze/Gold)"
+        },
+        {
+            max: 140000,
+            title: "Мощный 2K гейминг на ультрах",
+            cpu: "AMD Ryzen 7 7700 / Ryzen 5 7600X",
+            gpu: "RTX 4070 Super 12 ГБ / RX 7800 XT",
+            mb: "B650 с хорошим охлаждением VRM",
+            ram: "32 ГБ DDR5 (2x16 ГБ) 6000 МГц",
+            ssd: "1 ТБ быстрый NVMe (чтение 5000+ МБ/с)",
+            psu: "750W (80+ Gold)"
+        },
+        {
+            max: 200000,
+            title: "Предтоповая сборка для 2K / 4K",
+            cpu: "AMD Ryzen 7 7800X3D",
+            gpu: "RTX 4070 Ti Super / RTX 4080 Super",
+            mb: "B650 / X670",
+            ram: "32 ГБ DDR5 (2x16 ГБ) 6000 МГц CL30",
+            ssd: "2 ТБ NVMe PCIe 4.0",
+            psu: "850W (80+ Gold ATX 3.0)"
+        }
+    ];
+
+    const slider = document.getElementById('budgetSlider');
+    const budgetText = document.getElementById('budgetText');
+
+    function updateBuild(val) {
+        budgetText.innerText = Number(val).toLocaleString('ru-RU') + ' ₽';
+        const selected = builds.find(b => val <= b.max) || builds[builds.length - 1];
+        
+        document.getElementById('buildTitle').innerText = selected.title;
+        document.getElementById('cpu').innerText = selected.cpu;
+        document.getElementById('gpu').innerText = selected.gpu;
+        document.getElementById('mb').innerText = selected.mb;
+        document.getElementById('ram').innerText = selected.ram;
+        document.getElementById('ssd').innerText = selected.ssd;
+        document.getElementById('psu').innerText = selected.psu;
+    }
+
+    slider.addEventListener('input', (e) => {
+        updateBuild(e.target.value);
+        if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); // Легкая вибрация при движении ползунка
+    });
+
+    updateBuild(slider.value);
+</script>
+</body>
+</html>
