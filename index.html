@@ -50,14 +50,18 @@
             background-color: var(--bg);
             color: var(--text);
             padding: 14px;
-            transition: background-color 0.3s ease, color 0.3s ease;
             min-height: 100vh;
         }
 
         .container {
             max-width: 480px;
             margin: 0 auto;
-            padding-bottom: 35px;
+            padding-bottom: 40px;
+        }
+
+        /* Переключатель экранов без JS (100% надежность) */
+        #screen-toggle {
+            display: none;
         }
 
         .welcome-screen {
@@ -66,8 +70,20 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            min-height: 84vh;
+            min-height: 82vh;
             padding: 16px 8px;
+        }
+
+        .app-screen {
+            display: none;
+        }
+
+        #screen-toggle:checked ~ .welcome-screen {
+            display: none;
+        }
+
+        #screen-toggle:checked ~ .app-screen {
+            display: block;
         }
 
         .welcome-icon {
@@ -135,25 +151,22 @@
         }
 
         .start-btn {
+            display: block;
             width: 100%;
             background: var(--accent);
             color: #ffffff;
-            border: none;
-            padding: 16px;
+            padding: 17px;
             border-radius: 18px;
             font-size: 16px;
             font-weight: 700;
+            text-align: center;
             cursor: pointer;
             box-shadow: 0 8px 25px var(--accent-glow);
-            position: relative;
-            z-index: 10;
-            touch-action: manipulation;
+            user-select: none;
         }
 
-        .start-btn:active { transform: scale(0.97); }
-
-        .app-screen {
-            display: none;
+        .start-btn:active {
+            transform: scale(0.97);
         }
 
         .header {
@@ -182,6 +195,7 @@
             font-size: 16px;
             cursor: pointer;
             box-shadow: var(--shadow);
+            user-select: none;
         }
 
         .icon-btn:active { transform: scale(0.92); }
@@ -468,6 +482,8 @@
             border-radius: 12px;
             cursor: pointer;
             gap: 8px;
+            text-decoration: none;
+            color: inherit;
         }
 
         .spec-row:active { transform: scale(0.98); }
@@ -530,7 +546,11 @@
 <body data-theme="dark">
 
 <div class="container">
-    <div class="welcome-screen" id="welcomeScreen">
+    <!-- Скрытый чекбокс гарантирует переключение экранов даже если JS заблокирован -->
+    <input type="checkbox" id="screen-toggle">
+
+    <!-- ЭКРАН 1: ПРИВЕТСТВИЕ -->
+    <div class="welcome-screen">
         <div class="welcome-icon">🖥️</div>
         <h1 class="welcome-title">PC Configurator Pro</h1>
         <p class="welcome-desc">Сравнивайте 3 варианта сборки под один бюджет с плюсами, минусами и поиском деталей в магазинах</p>
@@ -550,13 +570,14 @@
             </div>
         </div>
 
-        <button type="button" class="start-btn" onclick="openBuilder()">🚀 Начать сборку</button>
+        <label for="screen-toggle" class="start-btn" onclick="renderBuild()">🚀 Начать сборку</label>
     </div>
 
-    <div class="app-screen" id="appScreen">
+    <!-- ЭКРАН 2: КОНФИГУРАТОР -->
+    <div class="app-screen">
         <div class="header">
             <div class="header-left">
-                <button type="button" class="icon-btn" onclick="closeBuilder()" title="На главную">←</button>
+                <label for="screen-toggle" class="icon-btn" title="На главную">←</label>
                 <div class="header-title">
                     <h1>PC Configurator</h1>
                 </div>
@@ -565,8 +586,8 @@
         </div>
 
         <div class="nav-tabs">
-            <button type="button" class="nav-tab active" data-tab="builder" onclick="switchMainTab('builder', this)">🛠 Сборка ПК</button>
-            <button type="button" class="nav-tab" data-tab="upgrade" onclick="switchMainTab('upgrade', this)">📈 Апгрейд ПК</button>
+            <button type="button" class="nav-tab active" onclick="switchMainTab('builder', this)">🛠 Сборка ПК</button>
+            <button type="button" class="nav-tab" onclick="switchMainTab('upgrade', this)">📈 Апгрейд ПК</button>
         </div>
 
         <div id="builderSection">
@@ -576,7 +597,7 @@
                     <span class="budget-amount" id="budgetDisplay">50 000 ₽</span>
                 </div>
                 <div class="sub-budget-note" id="subBudgetNote">На системный блок: ~37 000 ₽ | Монитор и периферия: ~13 000 ₽</div>
-                <input type="range" id="budgetSlider" min="35000" max="220000" step="5000" value="50000" oninput="onSliderChange()">
+                <input type="range" id="budgetSlider" min="35000" max="220000" step="5000" value="50000" oninput="renderBuild()">
                 <div class="presets-row">
                     <button type="button" class="preset-chip" onclick="setPreset(50000)">50к</button>
                     <button type="button" class="preset-chip" onclick="setPreset(80000)">80к</button>
@@ -603,7 +624,7 @@
                         <small>Резервирует часть бюджета на экран</small>
                     </div>
                     <label class="switch">
-                        <input type="checkbox" id="monitorToggle" onchange="toggleMonitor()">
+                        <input type="checkbox" id="monitorToggle" onchange="renderBuild()">
                         <span class="slider-round"></span>
                     </label>
                 </div>
@@ -631,20 +652,34 @@
             <div class="pros-cons-grid">
                 <div class="pc-box pros">
                     <div class="pc-title">✅ Плюсы</div>
-                    <ul class="pc-list" id="prosList"></ul>
+                    <ul class="pc-list" id="prosList">
+                        <li>• Дискретная видеокарта</li>
+                        <li>• Тянет все новинки в Full HD</li>
+                        <li>• Лучший FPS за эти деньги</li>
+                    </ul>
                 </div>
                 <div class="pc-box cons">
                     <div class="pc-title">⚠️ Минусы</div>
-                    <ul class="pc-list" id="consList"></ul>
+                    <ul class="pc-list" id="consList">
+                        <li>• Платформа AM4 без запаса</li>
+                        <li>• Базовый корпус и блок питания</li>
+                    </ul>
                 </div>
             </div>
 
             <div class="build-card">
                 <div class="build-head">
-                    <span class="build-name" id="buildTitle">Игровой максимум</span>
-                    <span class="build-fps" id="buildFps">~180 FPS в CS2</span>
+                    <span class="build-name" id="buildTitle">Максимум FPS (Упор в видеокарту)</span>
+                    <span class="build-fps" id="buildFps">CS2: ~200 FPS | CP2077: ~65 FPS</span>
                 </div>
-                <div class="spec-list" id="specList"></div>
+                <div class="spec-list" id="specList">
+                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">🧠</span><span class="spec-title">Процессор</span></div><div class="spec-right"><span class="spec-value">AMD Ryzen 5 5500</span></div></div>
+                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">🎮</span><span class="spec-title">Видеокарта</span></div><div class="spec-right"><span class="spec-value">Radeon RX 6600 8 ГБ</span></div></div>
+                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">🔌</span><span class="spec-title">Мат. плата</span></div><div class="spec-right"><span class="spec-value">A520M / B450M (AM4)</span></div></div>
+                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">⚡</span><span class="spec-title">ОЗУ</span></div><div class="spec-right"><span class="spec-value">16 ГБ DDR4 3200 МГц</span></div></div>
+                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">💾</span><span class="spec-title">SSD диск</span></div><div class="spec-right"><span class="spec-value">512 ГБ NVMe M.2</span></div></div>
+                    <div class="spec-row"><div class="spec-left"><span class="spec-icon">🔋</span><span class="spec-title">БП и корпус</span></div><div class="spec-right"><span class="spec-value">550W Bronze + корпус</span></div></div>
+                </div>
             </div>
 
             <div class="actions-grid">
@@ -683,7 +718,7 @@
 
                 <div class="upgrade-result" id="upgradeResult">
                     <h3>💡 Рекомендация по апгрейду:</h3>
-                    <p id="upgradeText">Выберите параметры выше.</p>
+                    <p id="upgradeText">В первую очередь меняйте видеокарту на Radeon RX 6600 8 ГБ (~23 000 ₽). Это даст прирост FPS в 2–2.5 раза даже на старом процессоре.</p>
                 </div>
             </div>
         </div>
@@ -696,16 +731,6 @@
         try {
             tg.ready();
             tg.expand();
-        } catch (e) {}
-    }
-
-    function haptic(type) {
-        try {
-            if (tg && tg.HapticFeedback) {
-                if (type === 'select') tg.HapticFeedback.selectionChanged();
-                else if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
-                else tg.HapticFeedback.impactOccurred('medium');
-            }
         } catch (e) {}
     }
 
@@ -878,27 +903,12 @@
 
     var currentVariant = 0;
     var currentStyle = 'black';
-    var includeMonitor = false;
     var activeBuildData = null;
-
-    function openBuilder() {
-        document.getElementById('welcomeScreen').style.display = 'none';
-        document.getElementById('appScreen').style.display = 'block';
-        renderBuild();
-        haptic('impact');
-    }
-
-    function closeBuilder() {
-        document.getElementById('appScreen').style.display = 'none';
-        document.getElementById('welcomeScreen').style.display = 'flex';
-        haptic('select');
-    }
 
     function toggleTheme() {
         var isDark = document.body.getAttribute('data-theme') === 'dark';
         document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
         document.getElementById('themeToggle').textContent = isDark ? '🌙' : '☀️';
-        haptic('select');
     }
 
     function switchMainTab(tabName, el) {
@@ -911,7 +921,6 @@
         document.getElementById('builderSection').style.display = isBuilder ? 'block' : 'none';
         document.getElementById('upgradeSection').style.display = isBuilder ? 'none' : 'block';
         if (!isBuilder) updateUpgradeAdvice();
-        haptic('select');
     }
 
     function setStyle(style, el) {
@@ -922,13 +931,6 @@
         el.classList.add('active');
         currentStyle = style;
         renderBuild();
-        haptic('select');
-    }
-
-    function toggleMonitor() {
-        includeMonitor = document.getElementById('monitorToggle').checked;
-        renderBuild();
-        haptic('select');
     }
 
     function selectVariant(idx, el) {
@@ -939,18 +941,11 @@
         el.classList.add('active');
         currentVariant = idx;
         renderBuild();
-        haptic('select');
     }
 
     function setPreset(val) {
         document.getElementById('budgetSlider').value = val;
         renderBuild();
-        haptic('select');
-    }
-
-    function onSliderChange() {
-        renderBuild();
-        haptic('select');
     }
 
     function formatNum(num) {
@@ -961,6 +956,7 @@
         var totalBudget = Number(document.getElementById('budgetSlider').value);
         document.getElementById('budgetDisplay').textContent = formatNum(totalBudget) + ' ₽';
 
+        var includeMonitor = document.getElementById('monitorToggle').checked;
         var pcBudget = totalBudget;
         var monitorText = "";
         var subNote = document.getElementById('subBudgetNote');
@@ -985,7 +981,7 @@
         }
 
         var build = selectedTier.variants[currentVariant];
-        activeBuildData = { build: build, totalBudget: totalBudget, monitorText: monitorText };
+        activeBuildData = { build: build, totalBudget: totalBudget, monitorText: monitorText, includeMonitor: includeMonitor };
 
         document.getElementById('buildTitle').textContent = build.title;
         document.getElementById('buildFps').textContent = build.fps;
@@ -1025,8 +1021,9 @@
 
         var specHtml = '';
         for (var s = 0; s < specs.length; s++) {
-            var safeQuery = specs[s].val.replace(/"/g, '').replace(/'/g, '');
-            specHtml += '<div class="spec-row" onclick="searchPart('' + safeQuery + '')">' +
+            var cleanQuery = specs[s].val.split('+')[0].replace('(White)', '').trim();
+            var marketUrl = 'https://market.yandex.ru/search?text=' + encodeURIComponent(cleanQuery);
+            specHtml += '<a class="spec-row" href="' + marketUrl + '" target="_blank">' +
                 '<div class="spec-left">' +
                     '<span class="spec-icon">' + specs[s].icon + '</span>' +
                     '<span class="spec-title">' + specs[s].name + '</span>' +
@@ -1035,19 +1032,9 @@
                     '<span class="spec-value">' + specs[s].val + '</span>' +
                     '<span class="spec-search-hint">Найти цену ↗</span>' +
                 '</div>' +
-            '</div>';
+            '</a>';
         }
         document.getElementById('specList').innerHTML = specHtml;
-    }
-
-    function searchPart(query) {
-        var cleanQuery = query.split('+')[0].replace('(White)', '').trim();
-        var url = 'https://market.yandex.ru/search?text=' + encodeURIComponent(cleanQuery);
-        if (tg && tg.openLink) {
-            tg.openLink(url);
-        } else {
-            window.open(url, '_blank');
-        }
     }
 
     function updateUpgradeAdvice() {
@@ -1084,7 +1071,7 @@
                    "• ОЗУ: " + b.ram + "\n" +
                    "• SSD: " + b.ssd + "\n" +
                    "• БП и корпус: " + b.psu;
-        if (includeMonitor) {
+        if (activeBuildData.includeMonitor) {
             text += "\n• Монитор: " + activeBuildData.monitorText;
         }
         return text;
@@ -1105,7 +1092,6 @@
         var btn = document.getElementById('copyBtn');
         var orig = btn.innerHTML;
         btn.innerHTML = '✅ Скопировано!';
-        haptic('success');
         setTimeout(function() { btn.innerHTML = orig; }, 2000);
     }
 
