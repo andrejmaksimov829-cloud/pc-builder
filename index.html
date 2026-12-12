@@ -3,31 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PC Configurator</title>
+    <title>PC Configurator Ultimate</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --bg: #f4f6f9;
+            --bg: #f1f5f9;
             --card: #ffffff;
-            --text: #111827;
-            --subtext: #6b7280;
+            --text: #0f172a;
+            --subtext: #64748b;
             --accent: #2563eb;
             --accent-glow: rgba(37, 99, 235, 0.25);
-            --border: #e5e7eb;
-            --pill-bg: #eef2ff;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --border: #e2e8f0;
+            --pill-bg: #eff6ff;
+            --bar-bg: #e2e8f0;
+            --green: #10b981;
+            --green-bg: rgba(16, 185, 129, 0.12);
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.12);
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
         }
 
         [data-theme="dark"] {
-            --bg: #0f1117;
-            --card: #1a1d27;
-            --text: #f9fafb;
-            --subtext: #9ca3af;
+            --bg: #0b0e14;
+            --card: #151922;
+            --text: #f8fafc;
+            --subtext: #94a3b8;
             --accent: #3b82f6;
             --accent-glow: rgba(59, 130, 246, 0.35);
-            --border: #2a2f3d;
-            --pill-bg: #252a38;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            --border: #232936;
+            --pill-bg: #1e2534;
+            --bar-bg: #232936;
+            --green: #34d399;
+            --green-bg: rgba(52, 211, 153, 0.12);
+            --red: #f87171;
+            --red-bg: rgba(248, 113, 113, 0.12);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
         }
 
         * {
@@ -41,89 +51,187 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg);
             color: var(--text);
-            padding: 16px;
+            padding: 14px;
             transition: background-color 0.3s ease, color 0.3s ease;
-            padding-bottom: 40px;
+            min-height: 100vh;
         }
 
         .container {
             max-width: 480px;
             margin: 0 auto;
+            padding-bottom: 35px;
+        }
+
+        /* Экран приветствия */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 84vh;
+            padding: 16px 8px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .welcome-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--pill-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-title {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-desc {
+            font-size: 14px;
+            color: var(--subtext);
+            line-height: 1.5;
+            max-width: 320px;
+            margin-bottom: 24px;
+        }
+
+        .welcome-features {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 24px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            box-shadow: var(--shadow);
+        }
+
+        .wf-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .wf-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--pill-bg);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .start-btn {
+            width: 100%;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 25px var(--accent-glow);
+            transition: transform 0.15s ease;
+        }
+
+        .start-btn:active { transform: scale(0.97); }
+
+        /* Основной экран */
+        .app-screen {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
 
-        .header-title h1 {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.3px;
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .header-title p {
-            font-size: 13px;
-            color: var(--subtext);
-            margin-top: 2px;
-        }
-
-        .theme-btn {
+        .icon-btn {
             background: var(--card);
             border: 1px solid var(--border);
             color: var(--text);
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             cursor: pointer;
             box-shadow: var(--shadow);
-            transition: transform 0.15s ease;
         }
 
-        .theme-btn:active {
-            transform: scale(0.92);
-        }
+        .icon-btn:active { transform: scale(0.92); }
+        .header-title h1 { font-size: 18px; font-weight: 700; }
 
-        .mode-switch {
+        /* Верхние вкладки: Конфигуратор / Апгрейд */
+        .nav-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
             background: var(--card);
             padding: 4px;
             border-radius: 14px;
             border: 1px solid var(--border);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
-        .mode-btn {
+        .nav-tab {
             border: none;
             background: transparent;
             color: var(--subtext);
-            padding: 10px;
-            font-size: 14px;
-            font-weight: 600;
+            padding: 9px;
+            font-size: 13px;
+            font-weight: 700;
             border-radius: 10px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
-        .mode-btn.active {
+        .nav-tab.active {
             background: var(--accent);
             color: #ffffff;
             box-shadow: 0 4px 12px var(--accent-glow);
         }
 
+        /* Блок ползунка */
         .slider-card {
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
             box-shadow: var(--shadow);
         }
 
@@ -131,20 +239,17 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
 
-        .budget-label {
-            font-size: 13px;
-            font-weight: 500;
+        .budget-label { font-size: 12px; font-weight: 500; color: var(--subtext); }
+        .budget-amount { font-size: 25px; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+
+        .sub-budget-note {
+            font-size: 11px;
             color: var(--subtext);
-        }
-
-        .budget-amount {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--accent);
-            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            display: none;
         }
 
         input[type=range] {
@@ -165,195 +270,456 @@
             background: var(--accent);
             cursor: pointer;
             box-shadow: 0 0 0 4px var(--accent-glow);
-            transition: transform 0.1s;
         }
 
-        input[type=range]::-webkit-slider-thumb:active {
-            transform: scale(1.15);
-        }
-
-        .slider-limits {
+        .presets-row {
             display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            color: var(--subtext);
-            margin-top: 10px;
+            gap: 6px;
+            margin-top: 12px;
         }
 
-        .build-card {
+        .preset-chip {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 4px;
+            border-radius: 9px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .preset-chip:active { transform: scale(0.95); border-color: var(--accent); }
+
+        /* Настройки: Стиль + Монитор */
+        .options-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 20px;
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
             box-shadow: var(--shadow);
-            margin-bottom: 16px;
-        }
-
-        .build-badge {
-            display: inline-block;
-            background: var(--pill-bg);
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 8px;
-            margin-bottom: 8px;
-        }
-
-        .build-name {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .spec-list {
             display: flex;
             flex-direction: column;
             gap: 12px;
         }
 
+        .option-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .option-label span { display: block; font-size: 13px; font-weight: 600; }
+        .option-label small { font-size: 11px; color: var(--subtext); }
+
+        .style-pills {
+            display: flex;
+            background: var(--bg);
+            padding: 3px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .style-pill {
+            border: none;
+            background: transparent;
+            color: var(--subtext);
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .style-pill.active {
+            background: var(--card);
+            color: var(--text);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider-round {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--border);
+            transition: .3s;
+            border-radius: 24px;
+        }
+        .slider-round:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider-round { background-color: var(--accent); }
+        input:checked + .slider-round:before { transform: translateX(20px); }
+
+        /* 3 Варианта сборки (Табы) */
+        .variants-header {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--subtext);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+
+        .variant-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .variant-btn {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .variant-btn.active {
+            border-color: var(--accent);
+            background: var(--pill-bg);
+        }
+
+        .v-icon { font-size: 18px; display: block; margin-bottom: 4px; }
+        .v-name { font-size: 12px; font-weight: 700; color: var(--text); display: block; }
+        .v-sub { font-size: 10px; color: var(--subtext); display: block; margin-top: 2px; }
+
+        /* Плюсы и минусы */
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .pc-box {
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .pc-box.pros { background: var(--green-bg); border: 1px solid rgba(16, 185, 129, 0.25); }
+        .pc-box.cons { background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.25); }
+
+        .pc-title {
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .pc-box.pros .pc-title { color: var(--green); }
+        .pc-box.cons .pc-title { color: var(--red); }
+
+        .pc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: var(--text);
+        }
+
+        /* Карточка комплектующих */
+        .build-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+        }
+
+        .build-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .build-name { font-size: 16px; font-weight: 700; }
+        .build-fps {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--pill-bg);
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .spec-list { display: flex; flex-direction: column; gap: 8px; }
+
         .spec-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-            gap: 12px;
+            padding: 8px 10px;
+            background: var(--bg);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.1s;
+            gap: 8px;
         }
 
-        .spec-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
+        .spec-row:active { transform: scale(0.98); }
 
-        .spec-left {
-            display: flex;
-            align-items: center;
+        .spec-left { display: flex; align-items: center; gap: 8px; }
+        .spec-icon { font-size: 16px; }
+        .spec-title { font-size: 12px; color: var(--subtext); }
+
+        .spec-right { text-align: right; max-width: 62%; }
+        .spec-value { font-size: 12.5px; font-weight: 600; display: block; line-height: 1.25; }
+        .spec-search-hint { font-size: 10px; color: var(--accent); display: block; margin-top: 2px; }
+
+        /* Кнопки действий */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
 
-        .spec-icon {
-            font-size: 18px;
-            width: 32px;
-            height: 32px;
-            background: var(--bg);
-            border-radius: 10px;
+        .action-btn {
+            border: none;
+            padding: 14px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 6px;
         }
+        .action-btn:active { transform: scale(0.97); }
+        .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+        .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 6px 20px var(--accent-glow); }
 
-        .spec-title {
-            font-size: 13px;
-            color: var(--subtext);
-        }
-
-        .spec-value {
-            font-size: 13px;
-            font-weight: 600;
-            text-align: right;
-            max-width: 58%;
-            line-height: 1.3;
-        }
-
-        .copy-btn {
+        /* Калькулятор апгрейда */
+        .upgrade-section { display: none; }
+        .select-group { margin-bottom: 14px; }
+        .select-group label { display: block; font-size: 12px; font-weight: 600; color: var(--subtext); margin-bottom: 6px; }
+        .custom-select {
             width: 100%;
-            background: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 15px;
-            border-radius: 16px;
-            font-size: 15px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
             font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 6px 20px var(--accent-glow);
-            transition: transform 0.15s ease, opacity 0.2s;
+            outline: none;
         }
-
-        .copy-btn:active {
-            transform: scale(0.98);
+        .upgrade-result {
+            background: var(--pill-bg);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 12px;
         }
+        .upgrade-result h3 { font-size: 15px; color: var(--accent); margin-bottom: 6px; }
+        .upgrade-result p { font-size: 13px; line-height: 1.45; }
     </style>
 </head>
 <body data-theme="dark">
 
 <div class="container">
-    <div class="header">
-        <div class="header-title">
-            <h1>PC Configurator</h1>
-            <p>Подбор сбалансированной сборки</p>
-        </div>
-        <button class="theme-btn" id="themeToggle" title="Сменить тему">☀️</button>
-    </div>
+    <!-- ЭКРАН 1: ПРИВЕТСТВИЕ -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-icon">🖥️</div>
+        <h1 class="welcome-title">PC Configurator Pro</h1>
+        <p class="welcome-desc">Сравнивайте 3 варианта сборки под один бюджет с плюсами, минусами и поиском деталей в магазинах</p>
 
-    <div class="mode-switch">
-        <button class="mode-btn active" data-mode="gaming">🎮 Для игр</button>
-        <button class="mode-btn" data-mode="work">💻 Для работы</button>
-    </div>
-
-    <div class="slider-card">
-        <div class="budget-header">
-            <span class="budget-label">Ваш бюджет</span>
-            <span class="budget-amount" id="budgetDisplay">60 000 ₽</span>
-        </div>
-        <input type="range" id="budgetSlider" min="30000" max="220000" step="5000" value="60000">
-        <div class="slider-limits">
-            <span>30 000 ₽</span>
-            <span>220 000 ₽</span>
-        </div>
-    </div>
-
-    <div class="build-card">
-        <span class="build-badge" id="buildTier">Оптимальный выбор</span>
-        <div class="build-name" id="buildTitle">Народный Full HD гейминг</div>
-        
-        <div class="spec-list">
-            <div class="spec-row">
-                <div class="spec-left">
-                    <div class="spec-icon">🧠</div>
-                    <span class="spec-title">Процессор</span>
-                </div>
-                <span class="spec-value" id="cpu">-</span>
+        <div class="welcome-features">
+            <div class="wf-item">
+                <div class="wf-dot">⚖️</div>
+                <span><b>3 сборки на выбор</b> в каждом бюджете + разбор плюсов и минусов</span>
             </div>
-            <div class="spec-row">
-                <div class="spec-left">
-                    <div class="spec-icon">🎮</div>
-                    <span class="spec-title">Видеокарта</span>
-                </div>
-                <span class="spec-value" id="gpu">-</span>
+            <div class="wf-item">
+                <div class="wf-dot">🎨</div>
+                <span>Выбор стиля <b>Черная / Белая сборка</b> и учет <b>монитора</b></span>
             </div>
-            <div class="spec-row">
-                <div class="spec-left">
-                    <div class="spec-icon">🔌</div>
-                    <span class="spec-title">Мат. плата</span>
-                </div>
-                <span class="spec-value" id="mb">-</span>
-            </div>
-            <div class="spec-row">
-                <div class="spec-left">
-                    <div class="spec-icon">⚡</div>
-                    <span class="spec-title">Память</span>
-                </div>
-                <span class="spec-value" id="ram">-</span>
-            </div>
-            <div class="spec-row">
-                <div class="spec-left">
-                    <div class="spec-icon">💾</div>
-                    <span class="spec-title">Накопитель</span>
-                </div>
-                <span class="spec-value" id="ssd">-</span>
-            </div>
-            <div class="spec-row">
-                <div class="spec-left">
-                    <div class="spec-icon">🔋</div>
-                    <span class="spec-title">Питание</span>
-                </div>
-                <span class="spec-value" id="psu">-</span>
+            <div class="wf-item">
+                <div class="wf-dot">🛒</div>
+                <span>Нажатие на деталь открывает <b>поиск цены</b> + гид по апгрейду</span>
             </div>
         </div>
+
+        <button class="start-btn" id="startBtn">🚀 Начать сборку</button>
     </div>
 
-    <button class="copy-btn" id="copyBtn">📋 Скопировать сборку</button>
+    <!-- ЭКРАН 2: ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+    <div class="app-screen" id="appScreen">
+        <div class="header">
+            <div class="header-left">
+                <button class="icon-btn" id="backBtn" title="На главную">←</button>
+                <div class="header-title">
+                    <h1>PC Configurator</h1>
+                </div>
+            </div>
+            <button class="icon-btn" id="themeToggle" title="Сменить тему">☀️</button>
+        </div>
+
+        <!-- Переключение: Сборка с нуля / Апгрейд -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="builder">🛠 Сборка ПК</button>
+            <button class="nav-tab" data-tab="upgrade">📈 Апгрейд ПК</button>
+        </div>
+
+        <!-- РАЗДЕЛ 1: КОНФИГУРАТОР -->
+        <div id="builderSection">
+            <!-- Ползунок бюджета -->
+            <div class="slider-card">
+                <div class="budget-header">
+                    <span class="budget-label">Общий бюджет</span>
+                    <span class="budget-amount" id="budgetDisplay">50 000 ₽</span>
+                </div>
+                <div class="sub-budget-note" id="subBudgetNote">На системный блок: ~37 000 ₽ | Монитор и периферия: ~13 000 ₽</div>
+                <input type="range" id="budgetSlider" min="35000" max="220000" step="5000" value="50000">
+                <div class="presets-row">
+                    <button class="preset-chip" data-val="50000">50к</button>
+                    <button class="preset-chip" data-val="80000">80к</button>
+                    <button class="preset-chip" data-val="120000">120к</button>
+                    <button class="preset-chip" data-val="160000">160к</button>
+                    <button class="preset-chip" data-val="220000">220к</button>
+                </div>
+            </div>
+
+            <!-- Опции: Цвет сборки и Монитор -->
+            <div class="options-card">
+                <div class="option-row">
+                    <div class="option-label">
+                        <span>Эстетика корпуса</span>
+                        <small>Меняет цвет деталей и подсветку</small>
+                    </div>
+                    <div class="style-pills">
+                        <button class="style-pill active" data-style="black">🖤 Черная</button>
+                        <button class="style-pill" data-style="white">🤍 Белая</button>
+                    </div>
+                </div>
+                <div class="option-row">
+                    <div class="option-label">
+                        <span>Добавить монитор и девайсы</span>
+                        <small>Резервирует часть бюджета на экран</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="monitorToggle">
+                        <span class="slider-round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Выбор из 3 сборок -->
+            <div class="variants-header">Выберите подход к сборке в этом бюджете:</div>
+            <div class="variant-tabs">
+                <div class="variant-btn active" data-variant="0">
+                    <span class="v-icon">🎮</span>
+                    <span class="v-name">Максимум FPS</span>
+                    <span class="v-sub">Упор в видеокарту</span>
+                </div>
+                <div class="variant-btn" data-variant="1">
+                    <span class="v-icon">⚖️</span>
+                    <span class="v-name">Баланс и апгрейд</span>
+                    <span class="v-sub">Свежая платформа</span>
+                </div>
+                <div class="variant-btn" data-variant="2">
+                    <span class="v-icon">💻</span>
+                    <span class="v-name">Работа и тишина</span>
+                    <span class="v-sub">Мощный CPU + ОЗУ</span>
+                </div>
+            </div>
+
+            <!-- Плюсы и минусы выбранного варианта -->
+            <div class="pros-cons-grid">
+                <div class="pc-box pros">
+                    <div class="pc-title">✅ Плюсы</div>
+                    <ul class="pc-list" id="prosList"></ul>
+                </div>
+                <div class="pc-box cons">
+                    <div class="pc-title">⚠️ Минусы</div>
+                    <ul class="pc-list" id="consList"></ul>
+                </div>
+            </div>
+
+            <!-- Карточка комплектующих -->
+            <div class="build-card">
+                <div class="build-head">
+                    <span class="build-name" id="buildTitle">Игровой максимум</span>
+                    <span class="build-fps" id="buildFps">~180 FPS в CS2</span>
+                </div>
+                
+                <div class="spec-list" id="specList">
+                    <!-- Заполняется скриптом -->
+                </div>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="actions-grid">
+                <button class="action-btn btn-secondary" id="copyBtn">📋 Копировать</button>
+                <button class="action-btn btn-primary" id="shareBtn">📤 Поделиться</button>
+            </div>
+        </div>
+
+        <!-- РАЗДЕЛ 2: КАЛЬКУЛЯТОР АПГРЕЙДА -->
+        <div class="upgrade-section" id="upgradeSection">
+            <div class="build-card">
+                <div class="build-name" style="margin-bottom: 12px;">Что обновить в вашем текущем ПК?</div>
+                <div class="select-group">
+                    <label>Ваш текущий процессор:</label>
+                    <select class="custom-select" id="oldCpu">
+                        <option value="old_intel">Intel Core i3/i5 (8–11 поколение)</option>
+                        <option value="old_ryzen">AMD Ryzen 5 1600 / 2600 / 3600</option>
+                        <option value="mid_cpu">Intel Core i5-12400F / Ryzen 5 5600</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label>Ваша текущая видеокарта:</label>
+                    <select class="custom-select" id="oldGpu">
+                        <option value="gtx10">GTX 1050 Ti / 1060 / 1650</option>
+                        <option value="rtx20">GTX 1660 Super / RTX 2060 / RX 580</option>
+                        <option value="rtx30">RTX 3060 / RX 6600</option>
+                    </select>
+                </div>
+                <div class="select-group">
+                    <label>Бюджет на апгрейд:</label>
+                    <select class="custom-select" id="upgBudget">
+                        <option value="25000">До 25 000 ₽</option>
+                        <option value="45000">До 45 000 ₽</option>
+                        <option value="70000">До 70 000 ₽</option>
+                    </select>
+                </div>
+
+                <div class="upgrade-result" id="upgradeResult">
+                    <h3>💡 Рекомендация по апгрейду:</h3>
+                    <p id="upgradeText">Выберите параметры выше.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -361,190 +727,394 @@
     tg.ready();
     tg.expand();
 
-    const database = {
-        gaming: [
-            {
-                max: 40000,
-                tier: "Старт без видеокарты",
-                title: "Киберспорт на минималках",
-                cpu: "AMD Ryzen 5 5600G",
-                gpu: "Встроенная Radeon Vega 7",
-                mb: "B450M (AM4)",
-                ram: "16 ГБ DDR4 3200 МГц",
-                ssd: "512 ГБ NVMe M.2",
-                psu: "500W Bronze"
-            },
-            {
-                max: 65000,
-                tier: "Хит продаж",
-                title: "Уверенный Full HD гейминг",
-                cpu: "AMD Ryzen 5 5600",
-                gpu: "Radeon RX 6600 8 ГБ",
-                mb: "B550M (AM4)",
-                ram: "16 ГБ DDR4 3200 МГц",
-                ssd: "1 ТБ NVMe M.2",
-                psu: "600W Bronze"
-            },
-            {
-                max: 100000,
-                tier: "Золотая середина",
-                title: "Full HD Ультра / Начальный 2K",
-                cpu: "AMD Ryzen 5 7500F",
-                gpu: "GeForce RTX 4060 8 ГБ",
-                mb: "B650M (AM5)",
-                ram: "32 ГБ DDR5 5600 МГц",
-                ssd: "1 ТБ NVMe PCIe 4.0",
-                psu: "650W Bronze"
-            },
-            {
-                max: 150000,
-                tier: "Высокая мощность",
-                title: "2K гейминг без компромиссов",
-                cpu: "AMD Ryzen 7 7700",
-                gpu: "GeForce RTX 4070 Super 12 ГБ",
-                mb: "B650 с охлаждением VRM",
-                ram: "32 ГБ DDR5 6000 МГц",
-                ssd: "1 ТБ быстрый NVMe",
-                psu: "750W Gold"
-            },
-            {
-                max: 220000,
-                tier: "Ультра класс",
-                title: "Топовый 2K / 4K гейминг",
-                cpu: "AMD Ryzen 7 7800X3D",
-                gpu: "GeForce RTX 4070 Ti Super 16 ГБ",
-                mb: "B650 / X670",
-                ram: "32 ГБ DDR5 6000 МГц CL30",
-                ssd: "2 ТБ NVMe PCIe 4.0",
-                psu: "850W Gold ATX 3.0"
-            }
-        ],
-        work: [
-            {
-                max: 40000,
-                tier: "Офис и учеба",
-                title: "Быстрый ПК для браузера и документов",
-                cpu: "Intel Core i3-12100",
-                gpu: "Встроенная Intel UHD 730",
-                mb: "H610M (LGA 1700)",
-                ram: "16 ГБ DDR4 3200 МГц",
-                ssd: "512 ГБ NVMe M.2",
-                psu: "450W Bronze"
-            },
-            {
-                max: 65000,
-                tier: "Многозадачность",
-                title: "Работа с кодом, 2D-графика, легкий монтаж",
-                cpu: "Intel Core i5-12400",
-                gpu: "Встроенная UHD 730 / GTX 1650",
-                mb: "B760M (LGA 1700)",
-                ram: "32 ГБ DDR4 3200 МГц",
-                ssd: "1 ТБ NVMe M.2",
-                psu: "550W Bronze"
-            },
-            {
-                max: 100000,
-                tier: "Креатор",
-                title: "Монтаж 4K видео и работа в Blender",
-                cpu: "Intel Core i5-13500",
-                gpu: "GeForce RTX 3060 12 ГБ",
-                mb: "B760M (DDR5)",
-                ram: "32 ГБ DDR5 5600 МГц",
-                ssd: "1 ТБ быстрый NVMe",
-                psu: "650W Bronze"
-            },
-            {
-                max: 150000,
-                tier: "Профессионал",
-                title: "3D-рендеринг, нейросети и тяжелый монтаж",
-                cpu: "Intel Core i7-13700F",
-                gpu: "GeForce RTX 4060 Ti 16 ГБ",
-                mb: "B760 с мощным VRM",
-                ram: "64 ГБ DDR5 5600 МГц",
-                ssd: "2 ТБ NVMe PCIe 4.0",
-                psu: "750W Gold"
-            },
-            {
-                max: 220000,
-                tier: "Рабочая станция",
-                title: "Максимальная скорость рендера и компиляции",
-                cpu: "Intel Core i7-14700K / Ryzen 9 7900X",
-                gpu: "GeForce RTX 4070 Ti Super 16 ГБ",
-                mb: "Z790 / X670",
-                ram: "64 ГБ DDR5 6000 МГц",
-                ssd: "2 ТБ NVMe + 2 ТБ под проекты",
-                psu: "850W Gold ATX 3.0"
-            }
-        ]
-    };
+    // База данных: по 3 сборки на каждый ценовой диапазон
+    const tiers = [
+        {
+            max: 55000,
+            variants: [
+                {
+                    title: "Максимум FPS (Упор в видеокарту)",
+                    fps: "CS2: ~200 FPS | CP2077: ~65 FPS",
+                    pros: ["Дискретная видеокарта", "Тянет все новинки в Full HD", "Лучший FPS за эти деньги"],
+                    cons: ["Платформа AM4 без запаса", "Базовый корпус и блок питания"],
+                    cpu: "AMD Ryzen 5 5500",
+                    gpu: "Radeon RX 6600 8 ГБ",
+                    mb: "A520M / B450M (AM4)",
+                    ram: "16 ГБ DDR4 3200 МГц",
+                    ssd: "512 ГБ NVMe M.2",
+                    psu: "550W Bronze"
+                },
+                {
+                    title: "Баланс и легкий апгрейд",
+                    fps: "CS2: ~180 FPS | CP2077: ~55 FPS",
+                    pros: ["Мощный процессор Ryzen 5 5600", "Материнская плата B550 (PCIe 4.0)", "Легко поставить RTX 4060 позже"],
+                    cons: ["Видеокарта слабее, чем RX 6600", "Меньше кадров в тяжелых играх сейчас"],
+                    cpu: "AMD Ryzen 5 5600",
+                    gpu: "GeForce RTX 3050 6 ГБ",
+                    mb: "B550M (AM4)",
+                    ram: "16 ГБ DDR4 3200 МГц",
+                    ssd: "512 ГБ NVMe M.2",
+                    psu: "600W Bronze"
+                },
+                {
+                    title: "Для работы, монтажа и тишины",
+                    fps: "Монтаж 1080p: Отлично | Игры: Средние",
+                    pros: ["32 ГБ оперативной памяти", "6 ядер Intel + быстрый SSD 1 ТБ", "Очень тихая и холодная работа"],
+                    cons: ["Встроенная графика (без видеокарты)", "Не подходит для тяжелых 3D-игр"],
+                    cpu: "Intel Core i5-12400 (со встройкой)",
+                    gpu: "Встроенная Intel UHD 730",
+                    mb: "B760M (LGA 1700)",
+                    ram: "32 ГБ DDR4 3200 МГц",
+                    ssd: "1 ТБ NVMe M.2",
+                    psu: "500W Bronze (Тихий)"
+                }
+            ]
+        },
+        {
+            max: 90000,
+            variants: [
+                {
+                    title: "Максимум FPS (Народный хит)",
+                    fps: "CS2: ~260 FPS | CP2077: ~90 FPS",
+                    pros: ["Связка Ryzen 5 5600 + RTX 4060", "Технологии DLSS 3 и генерация кадров", "Максимальный FPS в Full HD"],
+                    cons: ["Память DDR4 прошлого поколения", "16 ГБ ОЗУ впритык для новых игр"],
+                    cpu: "AMD Ryzen 5 5600",
+                    gpu: "GeForce RTX 4060 8 ГБ",
+                    mb: "B550M (AM4)",
+                    ram: "16 ГБ DDR4 3200 МГц",
+                    ssd: "1 ТБ NVMe M.2",
+                    psu: "600W Bronze"
+                },
+                {
+                    title: "Свежая платформа AM5 + DDR5",
+                    fps: "CS2: ~290 FPS | CP2077: ~80 FPS",
+                    pros: ["Актуальный сокет AM5 с запасом на 5 лет", "32 ГБ быстрой памяти DDR5", "Процессор уровня i5-13400F"],
+                    cons: ["Видеокарта RX 6600 проще RTX 4060", "Нет генерации кадров DLSS 3"],
+                    cpu: "AMD Ryzen 5 7500F",
+                    gpu: "Radeon RX 6600 8 ГБ",
+                    mb: "B650M (AM5)",
+                    ram: "32 ГБ DDR5 5600 МГц",
+                    ssd: "1 ТБ NVMe PCIe 4.0",
+                    psu: "650W Bronze"
+                },
+                {
+                    title: "Монтаж 4K и работа с нейросетями",
+                    fps: "Blender / Premiere: Высокая скорость",
+                    pros: ["12 ГБ видеопамяти у RTX 3060", "10-ядерный процессор Intel Core i5-13400F", "32 ГБ ОЗУ для тяжелых проектов"],
+                    cons: ["В играх на 10-15% слабее RTX 4060", "Выше энергопотребление"],
+                    cpu: "Intel Core i5-13400F",
+                    gpu: "GeForce RTX 3060 12 ГБ",
+                    mb: "B760M (LGA 1700)",
+                    ram: "32 ГБ DDR4 3200 МГц",
+                    ssd: "1 ТБ быстрый NVMe",
+                    psu: "650W Bronze"
+                }
+            ]
+        },
+        {
+            max: 140000,
+            variants: [
+                {
+                    title: "Максимум FPS (2K Ультра гейминг)",
+                    fps: "CS2: ~350 FPS | 2K Ультра: ~105 FPS",
+                    pros: ["Мощнейшая RTX 4070 Super 12 ГБ", "Тянет любые игры в 2K на ультрах", "Отличная энергоэффективность"],
+                    cons: ["Платформа AM4 (Ryzen 7 5700X3D)", "Нет перехода на DDR5 без смены платы"],
+                    cpu: "AMD Ryzen 7 5700X3D",
+                    gpu: "GeForce RTX 4070 Super 12 ГБ",
+                    mb: "B550M с радиаторами VRM",
+                    ram: "32 ГБ DDR4 3600 МГц",
+                    ssd: "1 ТБ NVMe PCIe 4.0",
+                    psu: "750W Gold"
+                },
+                {
+                    title: "Идеальный баланс на AM5",
+                    fps: "CS2: ~340 FPS | 2K Высокие: ~90 FPS",
+                    pros: ["Современная платформа AM5 + DDR5", "16 ГБ видеопамяти у RX 7800 XT", "Огромный запас под будущий апгрейд"],
+                    cons: ["Трассировка лучей слабее, чем у NVIDIA", "Чуть выше нагрев видеокарты"],
+                    cpu: "AMD Ryzen 5 7500F / 7600",
+                    gpu: "Radeon RX 7800 XT 16 ГБ",
+                    mb: "B650 с хорошим питанием",
+                    ram: "32 ГБ DDR5 6000 МГц",
+                    ssd: "1 ТБ NVMe PCIe 4.0",
+                    psu: "750W Gold"
+                },
+                {
+                    title: "Профессиональный рендер и AI",
+                    fps: "3D / Нейросети: Максимальный комфорт",
+                    pros: ["16-поточный Intel Core i7-13700F", "RTX 4060 Ti 16 ГБ для нейросетей", "64 ГБ оперативной памяти DDR5"],
+                    cons: ["В играх уступает сборкам с RTX 4070", "Требует мощного башенного кулера"],
+                    cpu: "Intel Core i7-13700F",
+                    gpu: "GeForce RTX 4060 Ti 16 ГБ",
+                    mb: "B760 с мощным VRM",
+                    ram: "64 ГБ DDR5 5600 МГц",
+                    ssd: "2 ТБ NVMe PCIe 4.0",
+                    psu: "750W Gold"
+                }
+            ]
+        },
+        {
+            max: 220000,
+            variants: [
+                {
+                    title: "Абсолютный игровой флагман",
+                    fps: "CS2: 450+ FPS | 2K/4K Ультра: ~135 FPS",
+                    pros: ["Лучший игровой процессор 7800X3D", "Предтоповая RTX 4070 Ti Super 16 ГБ", "Максимальный FPS в любых играх"],
+                    cons: ["Высокая цена сборки", "Избыточен для Full HD мониторов"],
+                    cpu: "AMD Ryzen 7 7800X3D",
+                    gpu: "GeForce RTX 4070 Ti Super 16 ГБ",
+                    mb: "B650 / X670",
+                    ram: "32 ГБ DDR5 6000 МГц CL30",
+                    ssd: "2 ТБ NVMe PCIe 4.0",
+                    psu: "850W Gold ATX 3.0"
+                },
+                {
+                    title: "Универсал 4K + Стриминг",
+                    fps: "4K Ультра: ~120 FPS | Стрим без лагов",
+                    pros: ["12 ядер Ryzen 9 7900 для стримов", "64 ГБ быстрой памяти DDR5", "СЖО (водяное охлаждение) в комплекте"],
+                    cons: ["В чистых играх чуть уступает 7800X3D", "Сложнее обслуживание СЖО через 3–4 года"],
+                    cpu: "AMD Ryzen 9 7900",
+                    gpu: "GeForce RTX 4070 Ti Super 16 ГБ",
+                    mb: "X670 / B650E",
+                    ram: "64 ГБ DDR5 6000 МГц",
+                    ssd: "2 ТБ быстрый NVMe",
+                    psu: "850W Gold ATX 3.0"
+                },
+                {
+                    title: "Студийная рабочая станция",
+                    fps: "Рендер / Монтаж / LLM: Топ уровень",
+                    pros: ["20-ядерный Intel Core i7-14700K", "64 ГБ ОЗУ + 4 ТБ быстрых SSD", "Аппаратное ускорение видео QuickSync"],
+                    cons: ["Высокое тепловыделение под нагрузкой", "Платформа LGA 1700 завершена"],
+                    cpu: "Intel Core i7-14700K",
+                    gpu: "GeForce RTX 4070 Ti Super 16 ГБ",
+                    mb: "Z790 с усиленным VRM",
+                    ram: "64 ГБ DDR5 6000 МГц",
+                    ssd: "2 ТБ NVMe + 2 ТБ под проекты",
+                    psu: "850W Gold ATX 3.0"
+                }
+            ]
+        }
+    ];
 
-    let currentMode = 'gaming';
-    let currentBuild = null;
+    let currentVariant = 0;
+    let currentStyle = 'black';
+    let includeMonitor = false;
+    let activeBuildData = null;
 
+    // Элементы
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const appScreen = document.getElementById('appScreen');
     const slider = document.getElementById('budgetSlider');
     const budgetDisplay = document.getElementById('budgetDisplay');
-    const themeToggle = document.getElementById('themeToggle');
-    const modeBtns = document.querySelectorAll('.mode-btn');
-    const copyBtn = document.getElementById('copyBtn');
+    const subBudgetNote = document.getElementById('subBudgetNote');
+    const monitorToggle = document.getElementById('monitorToggle');
 
-    themeToggle.addEventListener('click', () => {
-        const body = document.body;
-        const isDark = body.getAttribute('data-theme') === 'dark';
-        body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        themeToggle.textContent = isDark ? '🌙' : '☀️';
+    // Навигация экранов
+    document.getElementById('startBtn').addEventListener('click', () => {
+        welcomeScreen.style.display = 'none';
+        appScreen.style.display = 'block';
+        if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+        appScreen.style.display = 'none';
+        welcomeScreen.style.display = 'flex';
+    });
+
+    // Смена темы
+    document.getElementById('themeToggle').addEventListener('click', (e) => {
+        const isDark = document.body.getAttribute('data-theme') === 'dark';
+        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        e.target.textContent = isDark ? '🌙' : '☀️';
         if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     });
 
-    modeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            modeBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentMode = btn.getAttribute('data-mode');
-            updateUI(slider.value);
+    // Вкладки Сборка / Апгрейд
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const isBuilder = tab.getAttribute('data-tab') === 'builder';
+            document.getElementById('builderSection').style.display = isBuilder ? 'block' : 'none';
+            document.getElementById('upgradeSection').style.display = isBuilder ? 'none' : 'block';
+            if (!isBuilder) updateUpgradeAdvice();
+        });
+    });
+
+    // Стиль (Черная / Белая)
+    document.querySelectorAll('.style-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            document.querySelectorAll('.style-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            currentStyle = pill.getAttribute('data-style');
+            renderBuild();
             if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         });
     });
 
-    function updateUI(val) {
-        budgetDisplay.textContent = Number(val).toLocaleString('ru-RU') + ' ₽';
-        const list = database[currentMode];
-        currentBuild = list.find(item => val <= item.max) || list[list.length - 1];
-
-        document.getElementById('buildTier').textContent = currentBuild.tier;
-        document.getElementById('buildTitle').textContent = currentBuild.title;
-        document.getElementById('cpu').textContent = currentBuild.cpu;
-        document.getElementById('gpu').textContent = currentBuild.gpu;
-        document.getElementById('mb').textContent = currentBuild.mb;
-        document.getElementById('ram').textContent = currentBuild.ram;
-        document.getElementById('ssd').textContent = currentBuild.ssd;
-        document.getElementById('psu').textContent = currentBuild.psu;
-    }
-
-    slider.addEventListener('input', (e) => {
-        updateUI(e.target.value);
-        if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    // Монитор
+    monitorToggle.addEventListener('change', () => {
+        includeMonitor = monitorToggle.checked;
+        renderBuild();
+        if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     });
 
-    copyBtn.addEventListener('click', () => {
-        if (!currentBuild) return;
-        const text = `🖥 Сборка ПК (${budgetDisplay.textContent})\n` +
-                     `📌 ${currentBuild.title}\n\n` +
-                     `• Процессор: ${currentBuild.cpu}\n` +
-                     `• Видеокарта: ${currentBuild.gpu}\n` +
-                     `• Мат. плата: ${currentBuild.mb}\n` +
-                     `• ОЗУ: ${currentBuild.ram}\n` +
-                     `• Накопитель: ${currentBuild.ssd}\n` +
-                     `• Блок питания: ${currentBuild.psu}`;
-
-        navigator.clipboard.writeText(text).then(() => {
-            const origText = copyBtn.textContent;
-            copyBtn.textContent = '✅ Скопировано в буфер!';
-            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-            setTimeout(() => copyBtn.textContent = origText, 2000);
+    // Выбор из 3 вариантов
+    document.querySelectorAll('.variant-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentVariant = Number(btn.getAttribute('data-variant'));
+            renderBuild();
+            if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         });
     });
 
-    updateUI(slider.value);
+    // Быстрые чипы бюджета
+    document.querySelectorAll('.preset-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            slider.value = chip.getAttribute('data-val');
+            renderBuild();
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        });
+    });
+
+    slider.addEventListener('input', () => {
+        renderBuild();
+        if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    });
+
+    function renderBuild() {
+        const totalBudget = Number(slider.value);
+        budgetDisplay.textContent = totalBudget.toLocaleString('ru-RU') + ' ₽';
+
+        let pcBudget = totalBudget;
+        let monitorText = "";
+
+        if (includeMonitor) {
+            const monCost = totalBudget <= 70000 ? 12000 : (totalBudget <= 130000 ? 18000 : 28000);
+            pcBudget = Math.max(35000, totalBudget - monCost);
+            subBudgetNote.style.display = 'block';
+            subBudgetNote.textContent = `На системный блок: ~${pcBudget.toLocaleString('ru-RU')} ₽ | Монитор и девайсы: ~${monCost.toLocaleString('ru-RU')} ₽`;
+            monitorText = totalBudget <= 70000 ? "24" Full HD IPS 100 Гц + клава/мышь" :
+                          (totalBudget <= 130000 ? "24" Full HD IPS 165 Гц + девайсы" : "27" 2K IPS 165+ Гц + механика");
+        } else {
+            subBudgetNote.style.display = 'none';
+        }
+
+        const tier = tiers.find(t => pcBudget <= t.max) || tiers[tiers.length - 1];
+        const build = tier.variants[currentVariant];
+        activeBuildData = { build, totalBudget, monitorText };
+
+        document.getElementById('buildTitle').textContent = build.title;
+        document.getElementById('buildFps').textContent = build.fps;
+
+        // Плюсы и минусы
+        document.getElementById('prosList').innerHTML = build.pros.map(p => `<li>• ${p}</li>`).join('');
+        document.getElementById('consList').innerHTML = build.cons.map(c => `<li>• ${c}</li>`).join('');
+
+        // Эстетика корпуса
+        const caseDesc = currentStyle === 'white'
+            ? `${build.psu} + Белый корпус ARGB + белый кулер`
+            : `${build.psu} + Черный продуваемый корпус + кулер`;
+
+        const specs = [
+            { icon: "🧠", name: "Процессор", val: build.cpu },
+            { icon: "🎮", name: "Видеокарта", val: currentStyle === 'white' && !build.gpu.includes('Встроенная') ? build.gpu + " (White)" : build.gpu },
+            { icon: "🔌", name: "Мат. плата", val: build.mb },
+            { icon: "⚡", name: "ОЗУ", val: build.ram },
+            { icon: "💾", name: "SSD диск", val: build.ssd },
+            { icon: "🔋", name: "БП и корпус", val: caseDesc }
+        ];
+
+        if (includeMonitor) {
+            specs.push({ icon: "🖥", name: "Монитор и девайсы", val: monitorText });
+        }
+
+        const specListEl = document.getElementById('specList');
+        specListEl.innerHTML = specs.map(s => `
+            <div class="spec-row" onclick="searchPart('${s.val.replace(/'/g, '')}')">
+                <div class="spec-left">
+                    <span class="spec-icon">${s.icon}</span>
+                    <span class="spec-title">${s.name}</span>
+                </div>
+                <div class="spec-right">
+                    <span class="spec-value">${s.val}</span>
+                    <span class="spec-search-hint">Найти цену ↗</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Поиск детали в Яндекс Маркете / поиске при нажатии
+    window.searchPart = function(query) {
+        const cleanQuery = query.split('+')[0].replace('(White)', '').trim();
+        const url = `https://market.yandex.ru/search?text=${encodeURIComponent(cleanQuery)}`;
+        if (tg.openLink) {
+            tg.openLink(url);
+        } else {
+            window.open(url, '_blank');
+        }
+    };
+
+    // Логика калькулятора апгрейда
+    function updateUpgradeAdvice() {
+        const cpu = document.getElementById('oldCpu').value;
+        const gpu = document.getElementById('oldGpu').value;
+        const budget = document.getElementById('upgBudget').value;
+        const textEl = document.getElementById('upgradeText');
+
+        if (gpu === 'gtx10') {
+            if (budget === '25000') {
+                textEl.textContent = "В первую очередь меняйте видеокарту на Radeon RX 6600 8 ГБ (~23 000 ₽). Это даст прирост FPS в 2–2.5 раза даже на старом процессоре.";
+            } else if (budget === '45000') {
+                textEl.textContent = "Возьмите GeForce RTX 4060 (~33 000 ₽), а на остаток добавьте 16 ГБ ОЗУ или быстрый NVMe SSD на 1 ТБ.";
+            } else {
+                textEl.textContent = "Отличный бюджет: берите RTX 4060 Ti / RTX 4070 (~48–62 тыс. ₽) или обновите связку на Ryzen 5 5600 + RTX 4060.";
+            }
+        } else if (cpu === 'old_ryzen') {
+            textEl.textContent = "Ваша плата AM4 позволяет сделать дешевый и мощный апгрейд: обновите BIOS и поставьте Ryzen 5 5600 (~11 000 ₽) или Ryzen 7 5700X3D (~22 000 ₽), а остаток вложите в видеокарту RTX 4060 / 4070.";
+        } else if (cpu === 'old_intel') {
+            textEl.textContent = "Платформа Intel 8–11 поколения устарела. Если бюджет 45–70к — перейдите на связку Ryzen 5 7500F + B650 + 32 ГБ DDR5 (~39 000 ₽), а остальное отложите на видеокарту.";
+        } else {
+            textEl.textContent = "У вас отличный современный процессор! Весь бюджет направьте в видеокарту: при 45к берите RTX 4060 Ti / RX 7700 XT, при 70к — GeForce RTX 4070 Super 12 ГБ.";
+        }
+    }
+
+    document.getElementById('oldCpu').addEventListener('change', updateUpgradeAdvice);
+    document.getElementById('oldGpu').addEventListener('change', updateUpgradeAdvice);
+    document.getElementById('upgBudget').addEventListener('change', updateUpgradeAdvice);
+
+    // Копирование и отправка
+    function buildShareText() {
+        const { build, totalBudget, monitorText } = activeBuildData;
+        let text = `🖥 Сборка ПК (${totalBudget.toLocaleString('ru-RU')} ₽)\n` +
+                   `📌 ${build.title} (${build.fps})\n` +
+                   `🎨 Стиль: ${currentStyle === 'white' ? 'Белый' : 'Черный'}\n\n` +
+                   `• Процессор: ${build.cpu}\n` +
+                   `• Видеокарта: ${build.gpu}\n` +
+                   `• Мат. плата: ${build.mb}\n` +
+                   `• ОЗУ: ${build.ram}\n` +
+                   `• SSD: ${build.ssd}\n` +
+                   `• БП и корпус: ${build.psu}`;
+        if (includeMonitor) text += `\n• Монитор: ${monitorText}`;
+        return text;
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', (e) => {
+        navigator.clipboard.writeText(buildShareText()).then(() => {
+            const orig = e.target.innerHTML;
+            e.target.innerHTML = '✅ Скопировано!';
+            if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+            setTimeout(() => e.target.innerHTML = orig, 2000);
+        });
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+        const text = encodeURIComponent(buildShareText());
+        tg.openTelegramLink(`https://t.me/share/url?url=&text=${text}`);
+    });
+
+    renderBuild();
 </script>
 </body>
 </html>
